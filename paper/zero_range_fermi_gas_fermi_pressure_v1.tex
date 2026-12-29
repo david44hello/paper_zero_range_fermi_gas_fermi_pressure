@@ -1,0 +1,1157 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Strongly Polarized Unitary Fermi Gases Keep Their Full Fermi Pressure, and the Bertsch Parameter Exceeds 1/5},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[Fermi pressure of zero-range Fermi gases]{Strongly Polarized Unitary Fermi Gases Keep Their Full Fermi Pressure, and the Bertsch Parameter Exceeds 1/5}
+\author{Dave Goel}
+\subjclass[2020]{Primary 81V74; Secondary 82B10, 81Q10, 35P15}
+\keywords{unitary Fermi gas, Bertsch parameter, zero-range interactions, Fermi pressure, BCS--BEC crossover, reflection positivity, Berezin--Li--Yau inequality}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25748034}{December 29, 2026, 10:25 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/XFZFV.CBDQC}{mathpreprints.org/XFZFV.CBDQC}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Two species of fermions of equal mass that attract each other at zero range are
+a standard model of ultracold atomic gases. Goto (2026) proved that these systems are
+stable in two and three dimensions. In three dimensions at infinite scattering
+length (unitarity) the lower bound obtained there is zero, so it does not show
+how much Fermi pressure survives the attraction. We prove explicit lower bounds
+on the Dirichlet ground-state energy $E$ for all particle numbers $N,M\ge1$ and
+every nonempty bounded open set, and compare them with the free Thomas--Fermi
+energy $E_{\mathrm{free}}$.
+In three dimensions at unitarity and for $M\le N$ we show that
+\[
+ \frac{E}{E_{\mathrm{free}}}\ \ge\ 1-\frac{5}{(9\pi^2)^{1/3}}\Bigl(\frac{M}{N}\Bigr)^{1/3}
+ -\Bigl(\frac{M}{N}\Bigr)^{2/3}\ln\Bigl(2+\frac{N}{M}\Bigr),
+\]
+so a strongly polarized gas keeps the full Fermi pressure of its majority
+species. For all $N$ and $M$ we show $E\ge t_*^{10/3}E_{\mathrm{free}}$ with an
+explicit constant $t_*^{10/3}=0.2067\ldots$, and hence the Bertsch parameter
+satisfies $\xi_B\ge t_*^{10/3}>1/5$. Explicit lower bounds hold across the
+whole BCS--BEC crossover, and for $N=M$ they stay positive up to an explicit
+point beyond unitarity. In two dimensions the ultraviolet logarithm
+cancels exactly, and for $N=M$ the ratio $E/E_{\mathrm{free}}$ is at least
+$1-(2+o(1))/\ln(2k_F^2/|E_b|)$ at high density, where $k_F$ is the Fermi
+momentum and $E_b$ the two-body binding energy.
+The proof splits off a bounded part of the kinetic energy, chosen separately
+for each species, applies Goto's lattice reflection-positivity method to the
+rest, and turns the bounded part into Fermi pressure by the Berezin--Li--Yau
+inequality. We also prove that for $N=M$ at unitarity no splitting of this
+kind, even with different choices for the two species, gives a constant larger
+than $t_*^{10/3}$. Given Goto's results, all proofs are elementary and
+computer-free.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/XFZFV.CBDQC}{mathpreprints.org/XFZFV.CBDQC} and \href{https://github.com/david44hello/paper_zero_range_fermi_gas_fermi_pressure/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-29, 10:25 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25748034}{doi:10.5281/zenodo.25748034} (latest \href{https://doi.org/10.5281/zenodo.25748033}{25748033}) \textperiodcentered{} \href{https://github.com/david44hello/paper_zero_range_fermi_gas_fermi_pressure/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_zero_range_fermi_gas_fermi_pressure/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction and main results}\label{sec:intro}
+
+\subsection{Background and motivation}
+A two-component gas of spin-$\tfrac{1}{2}$ fermions with equal masses interacting via an attractive zero-range $s$-wave potential at infinite scattering length---the \emph{unitary Fermi gas}---is a central model of strongly correlated quantum matter, bridging ultracold atomic physics, nuclear matter, and mathematical quantum mechanics~\cite{Bertsch99,Baker99,Zwerger12}. Because the interaction has neither a microscopic range nor a finite scattering length, scale invariance dictates that in the thermodynamic limit at equal spin densities $\rho_\uparrow = \rho_\downarrow = \rho/2$, the ground-state energy density $e_0(\rho)$ must be a universal dimensionless multiple of the noninteracting Fermi gas energy density:
+\begin{equation}\label{eq:bertsch-def}
+ e_0(\rho) = \xi_B \, e_{\mathrm{free}}(\rho), \qquad e_{\mathrm{free}}(\rho) := \frac{3}{5} (3\pi^2)^{2/3} \rho^{5/3}
+\end{equation}
+(in units $\hbar = 2m = 1$). Determining the universal constant $\xi_B$, known as the \emph{Bertsch parameter}, was posed as the Many-Body~X Challenge Problem in 1999~\cite{Bertsch99,Baker99}. Quantum Monte Carlo calculations~\cite{CGZS11} and ultracold $^6\mathrm{Li}$ experiments~\cite{KSCZ12} give $\xi_B \approx 0.37$, while the elementary variational trial state of free fermions immediately gives the upper bound $\xi_B \le 1$.
+
+On the mathematically rigorous side, even constructing a lower-bounded Hamiltonian for $N + M$ fermions with zero-range interactions via the Skornyakov--Ter-Martirosyan (STM) quadratic form~\cite{STM56,DFT94,FT12} posed a longstanding challenge: whereas bosonic point interactions suffer from the Thomas collapse, stability of the first kind was established for $N + 1$ and $2 + 2$ equal-mass fermions by Moser and Seiringer~\cite{MS17,MS18} (and in two dimensions for the Fermi polaron and general $N+M$ systems in~\cite{GL18,GL19,GH22}). Very recently, Goto~\cite{Goto26} achieved a major breakthrough by establishing \emph{stability of the second kind} ($F_\alpha[\psi] \ge -C(N+M)\|\psi\|_2^2$) for general equal-mass $N + M$ fermion systems in both $d = 2$ and $d = 3$ via Lieb's lattice spin-reflection positivity for the attractive Hubbard model~\cite{Lieb89} followed by a continuum limit, and proved the existence of the thermodynamic limit in three dimensions.
+
+At unitarity ($\alpha = 0$), Goto's stability bound~\cite[Theorem~1.1 and Theorem~1.4]{Goto26} gives $F_0[\psi] \ge 0$ and hence $0 \le \xi_B \le 1$, which does not retain a positive fraction of the free Fermi pressure. As noted in~\cite[Remark~1.6]{Goto26}, the stability bound does not yield an estimate that retains the free Fermi energy, as the bound of~\cite{MS19} does for $N+1$ particles in a box.
+
+The purpose of the present paper is to prove that a simple, elementary modification of Goto's lattice spin-reflection positivity argument retains a macroscopic fraction of the free Fermi kinetic energy on the \emph{unmodified} STM form domain, yielding:
+\begin{enumerate}
+ \item an explicit lower bound at unitarity, by the factor $t_*^{10/3} > 1/5$ times the free Thomas--Fermi energy, valid without any finite-size error for every nonempty bounded open domain $\Lambda \subset \mathbb{R}^3$ and every $N, M \ge 1$, and hence the bound $\xi_B \ge t_*^{10/3} > 1/5$ on the Bertsch parameter (Theorem~\ref{thm:bertsch} and Corollary~\ref{cor:bertsch-td});
+ \item asymptotic recovery of the full majority Fermi pressure in the strongly polarized limit $M/N \to 0$ (Theorem~\ref{thm:polarized});
+ \item universal finite-volume lower bounds across the 3D BCS--BEC crossover $\alpha \in \mathbb{R}$. For $N = M$ they have a leading weak-coupling linear term that matches the conventional first-order Huang--Yang coefficient $-\frac{10}{9\pi} k_F |a_s|$~\cite{HY57,GPS08} as $\alpha/k_F \to -\infty$, they are strictly positive on an explicit BEC window $0 \le \alpha < \alpha_* k_F$, and at any fixed $\alpha > 0$ they retain the fraction $t_*^{10/3} - o(1)$ of the free energy at high density (Theorem~\ref{thm:crossover});
+ \item an exact finite-volume Fermi-pressure lower bound in two dimensions via an exact cancellation of the ultraviolet logarithm, matching the high-density Fermi pressure up to the logarithmic weak-coupling scale $-2/\ln(2k_F^2/|E_b|)$ (Theorem~\ref{thm:2d}); and
+ \item a proof that for balanced gases in three dimensions at unitarity no splitting of the kinetic energy of the kind used here, even with different choices for the two species, gives a constant larger than $t_*^{10/3}$ by this method, and that the best splitting is unique (Theorem~\ref{thm:optimality}).
+\end{enumerate}
+The idea is simple. From the kinetic energy $|p|^2$ of each species $\sigma \in \{\uparrow, \downarrow\}$ we split off a bounded part $h_\sigma(p)$ with $0 \le h_\sigma(p) \le |p|^2$. Lieb's spin-reflection positivity on the lattice~\cite{Lieb89,Tasaki20} does not require nearest-neighbor hopping: it holds for \emph{any} nonnegative, real-symmetric, translation-invariant one-particle kinetic energy shared by both spins, so it applies to what remains of the kinetic energy when $h_\uparrow = h_\downarrow$. If $h_\uparrow \ne h_\downarrow$, a singular-value comparison adapted from~\cite[Proposition~2.2]{Goto26} bounds the system from below by the average of two auxiliary balanced systems, one for each $h_\sigma$, to which spin-reflection positivity applies (Section~\ref{sec:lattice}). The part that was split off is the operator $H_1 := \sum_i h_\uparrow(-\mathrm{i}\nabla_{x_i}) + \sum_j h_\downarrow(-\mathrm{i}\nabla_{y_j})$. Because $H_1$ is bounded on $L^2(\mathbb{R}^{d(N+M)})$, passing to the continuum leaves the STM form domain $D(F_\alpha)$ completely unchanged and only adds a convergent integral to the two-body (Birman--Schwinger) condition (Section~\ref{sec:continuum}). Finally, applying the Berezin--Li--Yau trace inequality~\cite{Berezin72,LiYau83} to the bounded operator $H_1$ on $L^2(\Lambda^{N+M})$---which requires no $H^1$ regularity and incurs zero boundary error---directly converts $H_1$ into an explicit fraction of the Thomas--Fermi kinetic energy (Section~\ref{sec:bounds}).
+
+\subsection{Model and notation}
+We adopt the conventions of~\cite{Goto26} (units $\hbar = 2m = 1$). Let $d \in \{2, 3\}$ and $N, M \ge 1$. On the fermionic Hilbert space $\mathcal{H} := L^2_{\mathrm{as}}(\mathbb{R}^{dN}) \otimes L^2_{\mathrm{as}}(\mathbb{R}^{dM})$, let $H_0 := -\sum_{i=1}^N \Delta_{x_i} - \sum_{j=1}^M \Delta_{y_j}$ and $G_\mu := (H_0 + \mu)^{-1}$ for $\mu > 0$. For $\alpha \in \mathbb{R}$, the STM quadratic form $F_\alpha$ is defined on
+\[
+ D(F_\alpha) := \biggl\{\psi \in \mathcal{H} : \psi = \varphi_\mu + G_\mu \xi,\; \varphi_\mu \in \mathcal{H} \cap H^1(\mathbb{R}^{d(N+M)}),\; \xi = (\xi_{ij}) \in \bigoplus_{(i,j)} D_d\biggr\}
+\]
+(with symmetry $\hat\xi_{ij}(q, \hat{p}_i, \hat{k}_j) = (-1)^{i+j}\hat\xi_{11}(q, \hat{p}_i, \hat{k}_j)$ and separate antisymmetry in $\hat{p}_i$ and in $\hat{k}_j$, where $D_3 = H^{1/2}(\mathbb{R}^{3(N+M-1)})$ and $D_2 = \{\xi_{ij} \in L^2(\mathbb{R}^{2(N+M-1)}) : \int \ln(2 + |\mathbf{P}|^2)|\hat\xi_{ij}(\mathbf{P})|^2 d\mathbf{P} < \infty\}$) by
+\begin{equation}\label{eq:F-def}
+ F_\alpha[\psi] := \bigl\|(H_0 + \mu)^{1/2}\varphi_\mu\bigr\|_2^2 - \mu \|\psi\|_2^2 + T_\mu[\xi] - \frac{\alpha}{8\pi} \|\xi\|_2^2,
+\end{equation}
+where $T_\mu[\xi] = T_\mu^{\mathrm{diag}}[\xi] + T_\mu^{\mathrm{off}}[\xi]$ is the STM charge form of~\cite[Eqs.~(1.4)--(1.7)]{Goto26}. Explicitly, write $p_N = (p_1, \dots, p_N)$ and $k_M = (k_1, \dots, k_M)$ for the momenta of the two species, $\hat{p}_i$ and $\hat{k}_j$ for these vectors without $p_i$ and without $k_j$, $P_{ij} := p_i + k_j$, and $G_\mu(p_N, k_M) := (|p_N|^2 + |k_M|^2 + \mu)^{-1}$. The function $G_\mu\xi$ above has the Fourier transform $(2\pi)^{-d/2} G_\mu(p_N, k_M) \sum_{(i,j)} \hat\xi_{ij}(P_{ij}, \hat{p}_i, \hat{k}_j)$, and
+\begin{align*}
+ T_\mu^{\mathrm{diag}}[\xi] &:= \frac{1}{8\pi} \sum_{(i,j)} \int_{\mathbb{R}^{d(N+M-1)}} L_\mu^{(d)}(P, \hat{p}_i, \hat{k}_j)\, \bigl|\hat\xi_{ij}(P, \hat{p}_i, \hat{k}_j)\bigr|^2\, dP\, d\hat{p}_i\, d\hat{k}_j, \\
+ T_\mu^{\mathrm{off}}[\xi] &:= -\sum_{(i,j) \ne (l,m)} \int_{\mathbb{R}^{d(N+M)}} \frac{dp_N\, dk_M}{(2\pi)^d}\, G_\mu(p_N, k_M)\, \overline{\hat\xi_{ij}(P_{ij}, \hat{p}_i, \hat{k}_j)}\, \hat\xi_{lm}(P_{lm}, \hat{p}_l, \hat{k}_m),
+\end{align*}
+where $L_\mu(P, \hat{p}_i, \hat{k}_j) := \bigl(\tfrac{1}{2}|P|^2 + \sum_{l \ne i}|p_l|^2 + \sum_{m \ne j}|k_m|^2 + \mu\bigr)^{1/2}$, $L_\mu^{(3)} := L_\mu/\sqrt{2}$, and $L_\mu^{(2)} := \ln(L_\mu^2/B)$ with a fixed reference scale $B > 0$. The decomposition $\psi = \varphi_\mu + G_\mu\xi$ is unique, and $F_\alpha[\psi]$ does not depend on $\mu > 0$~\cite[text after Eq.~(1.7)]{Goto26}.
+In $d = 3$, the two-body relative Hamiltonian is $-2\Delta_r$ (in units $\hbar = 2m = 1$). For $\psi = \varphi_\mu + G_\mu\xi$ in the associated two-body operator domain (satisfying $F_\alpha[\psi', \psi] = \langle \psi', H_\alpha \psi \rangle$ for all $\psi' = \varphi'_\mu + G_\mu\xi' \in D(F_\alpha)$) at fixed total momentum $P$ and shift $\mu > 0$, writing $b := \sqrt{(|P|^2/2 + \mu)/2} = L_\mu^{(3)}$, testing first against regular functions ($\xi' = 0$) gives $(H_0 + \mu)\varphi_\mu = (H_\alpha + \mu)\psi$ and then testing against pure charges ($\varphi'_\mu = 0$) yields the regular trace condition $\varphi_\mu(0) = (b - \alpha)\xi/(8\pi)$; combining this with the singular expansion $(G_\mu \xi)(r) = \frac{e^{-b|r|}}{8\pi|r|}\xi = \frac{\xi}{8\pi}(\frac{1}{|r|} - b + o(1))$ gives the Bethe--Peierls contact condition $\psi(r) = \frac{\xi}{8\pi}(\frac{1}{|r|} - \alpha) + o(1)$. This identifies $\alpha = a_s^{-1}$ with exact sign on both sides of the resonance: $\alpha = 0$ is unitarity, $\alpha < 0$ is the BCS side ($a_s < 0$, no two-body bound state; weak coupling corresponds to $k_F |a_s| \ll 1$), and $\alpha > 0$ is the BEC side ($a_s > 0$, two-body binding energy $|E_b| = 2\alpha^2$, consistent with~\cite[Corollary~1.5]{Goto26}).
+In $d = 2$, with the reference scale $B > 0$ of $T_\mu^{\mathrm{diag}}$, the two-body binding energy is $|E_b| := B e^\alpha > 0$~\cite[Section~1]{Goto26}.
+
+For any nonempty bounded open set $\Lambda \subset \mathbb{R}^d$, we define the Dirichlet form domain and ground-state energy by
+\begin{equation}\label{eq:ED-def}
+\begin{aligned}
+ D(F_\Lambda^D) &:= \bigl\{\psi \in D(F_\alpha) : \psi = 0 \text{ a.e.\ outside } \Lambda^{N+M}\bigr\}, \\
+ E_\Lambda^D(N, M; \alpha) &:= \inf\bigl\{F_\alpha[\psi] : \psi \in D(F_\Lambda^D),\; \|\psi\|_2 = 1\bigr\}.
+\end{aligned}
+\end{equation}
+For open boxes or any nonempty bounded open set with $|\partial\Lambda| = 0$, $D(F_\Lambda^D)$ coincides with the condition $\operatorname{supp}\psi \subset \overline{\Lambda}^{N+M}$ of~\cite[Eq.~(1.8)]{Goto26}; in fact every finite-volume lower bound proved below holds for arbitrary measurable $\Lambda \subset \mathbb{R}^d$ with $0 < |\Lambda| < \infty$.
+For a given nonempty bounded open set $\Lambda \subset \mathbb{R}^d$ and particle numbers $N, M \ge 1$, we define the spin-resolved Fermi momenta and free Thomas--Fermi kinetic energy by
+\begin{align}
+ k_{F,\uparrow} &:= \left(\frac{6\pi^2 N}{|\Lambda|}\right)^{1/3}, \qquad k_{F,\downarrow} := \left(\frac{6\pi^2 M}{|\Lambda|}\right)^{1/3}, & E_{\mathrm{free}}^{\mathrm{TF}}(N, M; \Lambda) &:= \frac{3}{5}\bigl(N k_{F,\uparrow}^2 + M k_{F,\downarrow}^2\bigr) && (d = 3), \label{eq:ETF-3d} \\
+ k_{F,\uparrow} &:= \left(\frac{4\pi N}{|\Lambda|}\right)^{1/2}, \qquad k_{F,\downarrow} := \left(\frac{4\pi M}{|\Lambda|}\right)^{1/2}, & E_{\mathrm{free}}^{\mathrm{TF}}(N, M; \Lambda) &:= \frac{1}{2}\bigl(N k_{F,\uparrow}^2 + M k_{F,\downarrow}^2\bigr) && (d = 2). \label{eq:ETF-2d}
+\end{align}
+When $N = M$, we write simply $k_F := k_{F,\uparrow} = k_{F,\downarrow}$.
+
+\subsection{Main results}
+Define the strictly increasing function $\Phi : [0, 1) \to [\tfrac{1}{3}, \infty)$ by
+\begin{equation}\label{eq:Phi-def}
+ \Phi(t) := \frac{1}{3(1 - t^2)} + \frac{t}{2}\ln\!\left(\frac{1 + t}{1 - t}\right), \qquad t \in [0, 1).
+\end{equation}
+Since $\Phi(0) = \tfrac{1}{3} < 1$, $\lim_{t \nearrow 1} \Phi(t) = +\infty$, and $\Phi'(t) > 0$ on $(0, 1)$, there is a unique root $t_* \in (0, 1)$ of $\Phi(t_*) = 1$.
+
+\begin{theorem}[3D unitary Fermi gas and strict positivity of the Bertsch parameter]\label{thm:bertsch}
+Let $d = 3$ and $\alpha = 0$. For every nonempty bounded open set $\Lambda \subset \mathbb{R}^3$ and all $N, M \ge 1$,
+\begin{equation}\label{eq:bertsch-bound}
+ E_\Lambda^D(N, M; 0) \ge t_*^{10/3} E_{\mathrm{free}}^{\mathrm{TF}}(N, M; \Lambda) > \frac{1}{5} E_{\mathrm{free}}^{\mathrm{TF}}(N, M; \Lambda),
+\end{equation}
+where $t_* \in (0, 1)$ is the unique solution of $\Phi(t_*) = 1$ ($t_* = 0.62317\ldots$, $t_*^{10/3} = 0.20671\ldots$).
+\end{theorem}
+
+By~\cite[Theorem~1.4]{Goto26}, the limit $E_0(\rho_\uparrow, \rho_\downarrow) := \lim_{L \to \infty} L^{-3} E_\Lambda^D(N_L, M_L; 0)$ exists along the cubes $\Lambda = (0, L)^3$ whenever $N_L/L^3 \to \rho_\uparrow > 0$ and $M_L/L^3 \to \rho_\downarrow > 0$ (it is the function $E_\alpha(\rho_\uparrow, \rho_\downarrow)$ of~\cite{Goto26} at $\alpha = 0$), and the energy density in~\eqref{eq:bertsch-def} is $e_0(\rho) = E_0(\rho/2, \rho/2)$. Theorem~\ref{thm:bertsch} therefore has the following consequence:
+
+\begin{corollary}[Thermodynamic Bertsch parameter]\label{cor:bertsch-td}
+For all $\rho_\uparrow, \rho_\downarrow > 0$, the 3D unitary thermodynamic ground-state energy density $E_0(\rho_\uparrow, \rho_\downarrow)$ satisfies
+\[
+ E_0(\rho_\uparrow, \rho_\downarrow) \ge t_*^{10/3} \frac{3}{5}(6\pi^2)^{2/3}\bigl(\rho_\uparrow^{5/3} + \rho_\downarrow^{5/3}\bigr).
+\]
+In particular, for spin-balanced densities $\rho_\uparrow = \rho_\downarrow = \rho/2$, the Bertsch parameter~\eqref{eq:bertsch-def} satisfies
+\[
+ \xi_B \ge t_*^{10/3} > \frac{1}{5}.
+\]
+\end{corollary}
+
+When the system is strongly spin-imbalanced ($M \ll N$), exploiting the species-dependent splitting in Proposition~\ref{prop:lattice-NM} and Theorem~\ref{thm:master} improves the constant $t_*^{10/3}$ all the way to $1$:
+
+\begin{theorem}[Asymptotic sharpness in the strongly polarized 3D unitary limit]\label{thm:polarized}
+Let $d = 3$ and $\alpha = 0$. For every nonempty bounded open set $\Lambda \subset \mathbb{R}^3$ and all $1 \le M \le N$,
+\begin{equation}\label{eq:polarized-bound}
+ E_\Lambda^D(N, M; 0) \ge \left[1 - \frac{5}{(9\pi^2)^{1/3}} \left(\frac{M}{N}\right)^{1/3} - \left(\frac{M}{N}\right)^{2/3} \ln\!\left(2 + \frac{N}{M}\right)\right] E_{\mathrm{free}}^{\mathrm{TF}}(N, M; \Lambda).
+\end{equation}
+The lower estimate~\eqref{eq:polarized-bound} is uniform in $\Lambda$, so $\liminf_{M/N \to 0} E_\Lambda^D(N, M; 0) / E_{\mathrm{free}}^{\mathrm{TF}}(N, M; \Lambda) \ge 1$ uniformly over all nonempty bounded open sets $\Lambda \subset \mathbb{R}^3$. Moreover, for each fixed nonempty bounded open set $\Lambda \subset \mathbb{R}^3$ as $M/N \to 0$, and in the thermodynamic limit~\cite[Theorem~1.4]{Goto26} as $\rho_\downarrow / \rho_\uparrow \to 0$, the ratio tends to~$1$:
+\[
+ \lim_{M/N \to 0} \frac{E_\Lambda^D(N, M; 0)}{E_{\mathrm{free}}^{\mathrm{TF}}(N, M; \Lambda)} = 1, \qquad \lim_{\rho_\downarrow / \rho_\uparrow \to 0} \frac{E_0(\rho_\uparrow, \rho_\downarrow)}{\frac{3}{5}(6\pi^2)^{2/3}(\rho_\uparrow^{5/3} + \rho_\downarrow^{5/3})} = 1.
+\]
+\end{theorem}
+
+The bound~\eqref{eq:polarized-bound} is stronger than Theorem~\ref{thm:bertsch} when $M/N$ is below about $0.043$; for larger $M/N$ Theorem~\ref{thm:bertsch} is the better one.
+
+For general inverse scattering length $\alpha \in \mathbb{R}$, the same mechanism covers the entire three-dimensional BCS--BEC crossover. For a bounded measurable function $h$ with $0 \le h(p) \le |p|^2$ on $\mathbb{R}^3$, and for $\lambda > 0$ and $\kappa \ge 0$, put
+\begin{equation}\label{eq:J3-intro}
+ J_3[h, \lambda] := \frac{1}{2}\int_{\mathbb{R}^3} \frac{dp}{(2\pi)^3} \left(\frac{1}{|p|^2} - \frac{1}{|p|^2 - h(p) + \lambda}\right), \qquad J_3(\kappa, \lambda) := J_3\bigl[\min(|p|^2, \kappa^2), \lambda\bigr].
+\end{equation}
+
+\begin{theorem}[Universal Fermi-pressure bounds across the 3D BCS--BEC crossover]\label{thm:crossover}
+Let $d = 3$, $\alpha \in \mathbb{R}$, $\Lambda \subset \mathbb{R}^3$ be nonempty, bounded, and open, and $N, M \ge 1$.
+\begin{enumerate}
+ \item[(i)] \emph{Master parametric bound:} For any $\kappa_\uparrow, \kappa_\downarrow \ge 0$ and $\lambda_\uparrow, \lambda_\downarrow > 0$ satisfying
+ \begin{equation}\label{eq:3d-cross-cond}
+  \frac{1}{2}\Bigl(J_3(\kappa_\uparrow, \lambda_\uparrow) + J_3(\kappa_\downarrow, \lambda_\downarrow)\Bigr) \ge \frac{\alpha}{8\pi},
+ \end{equation}
+ where $J_3(\kappa, \lambda) = \frac{\kappa}{4\pi^2}\bigl(1 - \Phi(\sqrt{1 - \lambda/\kappa^2})\bigr)$ for $0 < \lambda < \kappa^2$ (Lemma~\ref{lem:J3-eval} evaluates the other cases), we have
+ \[
+  E_\Lambda^D(N, M; \alpha) \ge N(\kappa_\uparrow^2 - \lambda_\uparrow) + M(\kappa_\downarrow^2 - \lambda_\downarrow) - \frac{|\Lambda|}{15\pi^2}\bigl(\kappa_\uparrow^5 + \kappa_\downarrow^5\bigr).
+ \]
+ \item[(ii)] \emph{Weak-coupling BCS limit ($\alpha < 0$, $N = M$):} As $\gamma := k_F / |\alpha| = k_F |a_s| \to 0^+$,
+ \[
+  \frac{E_\Lambda^D(N, N; \alpha)}{E_{\mathrm{free}}^{\mathrm{TF}}(N, N; \Lambda)} \ge 1 - \frac{10}{9\pi} k_F |a_s| - O\!\left((k_F |a_s|)^2 \ln\frac{1}{k_F |a_s|}\right),
+ \]
+ uniformly in $\Lambda$ and $N$, giving a lower bound whose leading linear coefficient $-\frac{10}{9\pi} k_F |a_s|$ matches the conventional first-order weak-coupling Huang--Yang value~\cite{HY57,GPS08}.
+ \item[(iii)] \emph{BEC positive-energy window and high-density bound ($\alpha \ge 0$, $N = M$):} With the universal constant $\alpha_* := \frac{2}{\pi}(\frac{5}{2})^{1/3} \max_{t \in (0, t_*)} [t^{2/3}(1 - \Phi(t))] > 0.211$ we have $E_\Lambda^D(N, N; \alpha) > 0$ whenever $0 \le \alpha < \alpha_* k_F$. Moreover, for every fixed $\alpha > 0$, $E_\Lambda^D(N, N; \alpha) \ge (t_*^{10/3} - o(1)) E_{\mathrm{free}}^{\mathrm{TF}}(N, N; \Lambda)$ as $\alpha / k_F \to 0^+$, uniformly in $\Lambda$ and $N$.
+\end{enumerate}
+\end{theorem}
+
+(Explicit spin-resolved $(N, M)$ versions of parts~(ii) and~(iii) are recorded in Section~\ref{sec:bounds}, Eqs.~\eqref{eq:bcs-explicit}--\eqref{eq:bec-superstab}.)
+
+In two dimensions, the cutoff splitting produces an exact algebraic cancellation of the two-body ultraviolet logarithm:
+
+\begin{theorem}[2D zero-range Fermi gas and high-density Fermi pressure]\label{thm:2d}
+Let $d = 2$, $\alpha \in \mathbb{R}$, $|E_b| := B e^\alpha > 0$, $\Lambda \subset \mathbb{R}^2$ be nonempty, bounded, and open, and $N, M \ge 1$.
+\begin{enumerate}
+ \item[(i)] \emph{Exact finite-volume bound:} For any $\kappa_\uparrow, \kappa_\downarrow \ge 0$ and $\lambda_\uparrow, \lambda_\downarrow > 0$ satisfying
+ \[
+  \frac{1}{2}\left(\ln\frac{2\lambda_\uparrow}{|E_b|} - \frac{\kappa_\uparrow^2}{\lambda_\uparrow} + \ln\frac{2\lambda_\downarrow}{|E_b|} - \frac{\kappa_\downarrow^2}{\lambda_\downarrow}\right) \ge 0,
+ \]
+ we have
+ \[
+  E_\Lambda^D(N, M; \alpha) \ge N(\kappa_\uparrow^2 - \lambda_\uparrow) + M(\kappa_\downarrow^2 - \lambda_\downarrow) - \frac{|\Lambda|}{8\pi}\bigl(\kappa_\uparrow^4 + \kappa_\downarrow^4\bigr).
+ \]
+ \item[(ii)] \emph{High-density lower bound:} Denoting by $W : (0, \infty) \to (0, \infty)$ the principal branch of the Lambert $W$ function ($W(z) e^{W(z)} = z$), for every such $\Lambda$ and all $N, M \ge 1$,
+ \begin{equation}\label{eq:2d-lambert}
+  E_\Lambda^D(N, M; \alpha) \ge \left(1 - \frac{2}{W(2k_{F,\uparrow}^2 / |E_b|)}\right) \frac{1}{2} N k_{F,\uparrow}^2 + \left(1 - \frac{2}{W(2k_{F,\downarrow}^2 / |E_b|)}\right) \frac{1}{2} M k_{F,\downarrow}^2.
+ \end{equation}
+ In particular, for $N = M$ with $k_F = k_{F,\uparrow} = k_{F,\downarrow}$, whenever $2k_F^2/|E_b| \ge e$ we have
+ \[
+  \frac{E_\Lambda^D(N, N; \alpha)}{E_{\mathrm{free}}^{\mathrm{TF}}(N, N; \Lambda)} \ge 1 - \frac{2}{\ln(2k_F^2/|E_b|) - \ln\ln(2k_F^2/|E_b|)} = 1 - \frac{2 + o(1)}{\ln(2k_F^2/|E_b|)}
+ \]
+ as $k_F^2/|E_b| \to \infty$, matching the logarithmic weak-coupling scale of the 2D Fermi gas~\cite{Bloom75}.
+\end{enumerate}
+\end{theorem}
+
+Finally, we determine the exact limit of this method for balanced gases in three dimensions at unitarity. Let $h_\uparrow, h_\downarrow : \mathbb{R}^3 \to [0, \infty)$ be bounded, measurable, and even with $h_\sigma(p) \le |p|^2$. Here $h_\sigma(p)$ is the part of the kinetic energy $|p|^2$ of species $\sigma$ that is split off. Put $\eta_\sigma := \|h_\sigma\|_\infty$, assume $\eta_\sigma - h_\sigma \in L^1(\mathbb{R}^3)$, and let $\lambda_\uparrow, \lambda_\downarrow > 0$. If $\frac{1}{2}(J_3[h_\uparrow, \lambda_\uparrow] + J_3[h_\downarrow, \lambda_\downarrow]) \ge 0$, then the energy that remains after the splitting is at least $-N\lambda_\uparrow - M\lambda_\downarrow$ (this is the Birman--Schwinger condition at unitarity), and for $N = M$ Theorem~\ref{thm:master} and Lemma~\ref{lem:bly} give the lower bound $E_\Lambda^D(N, N; 0) \ge \mathcal{B}_\Lambda(N; h_\uparrow, \lambda_\uparrow; h_\downarrow, \lambda_\downarrow)$ with
+\begin{equation}\label{eq:B-intro}
+ \mathcal{B}_\Lambda(N; h_\uparrow, \lambda_\uparrow; h_\downarrow, \lambda_\downarrow) := \sum_{\sigma \in \{\uparrow, \downarrow\}} \biggl[N(\eta_\sigma - \lambda_\sigma) - |\Lambda| \int_{\mathbb{R}^3} \frac{dp}{(2\pi)^3}\bigl(\eta_\sigma - h_\sigma(p)\bigr)\biggr].
+\end{equation}
+The next theorem says which choice makes this lower bound largest:
+
+\begin{theorem}[Global variational optimality of the piecewise-flat splitting]\label{thm:optimality}
+Let $d = 3$, $\alpha = 0$, and $N = M \ge 1$, and let $\Lambda \subset \mathbb{R}^3$ be nonempty, bounded, and open. Among all pairs of bounded, measurable, even functions $h_\uparrow, h_\downarrow : \mathbb{R}^3 \to [0, \infty)$ satisfying $0 \le h_\sigma(p) \le |p|^2$ with $\eta_\sigma := \|h_\sigma\|_\infty < \infty$ and $\eta_\sigma - h_\sigma \in L^1(\mathbb{R}^3)$, and all $\lambda_\uparrow, \lambda_\downarrow > 0$ obeying the unitary Birman--Schwinger condition $\frac{1}{2}(J_3[h_\uparrow, \lambda_\uparrow] + J_3[h_\downarrow, \lambda_\downarrow]) \ge 0$ with $J_3$ from~\eqref{eq:J3-intro}, the ratio of the Berezin--Li--Yau lower bound~\eqref{eq:B-intro} to $E_{\mathrm{free}}^{\mathrm{TF}}(N, N; \Lambda)$ is globally maximized (for fixed $N$ and $\Lambda$) uniquely almost everywhere by the symmetric piecewise-flat profile
+\[
+ h_\uparrow^*(p) = h_\downarrow^*(p) = \min\bigl(|p|^2, \kappa^2\bigr), \qquad \kappa = t_*^{2/3} k_F, \qquad \lambda_\uparrow^* = \lambda_\downarrow^* = (1 - t_*^2)\kappa^2,
+\]
+with exact maximum value $t_*^{10/3}$.
+\end{theorem}
+
+\begin{remark}[Scope and structure of the paper]
+All proofs in this paper are elementary and computer-free, building directly on the lattice-to-continuum STM framework and thermodynamic limit of~\cite{Goto26}; in particular, the strict inequality $t_*^{10/3} > 1/5$ in Theorem~\ref{thm:bertsch} follows from a two-line rational evaluation at $t_0 = 31/50$. Section~\ref{sec:lattice} proves lattice stability for arbitrary species-dependent real-symmetric modified dispersions. Section~\ref{sec:continuum} passes to the continuum limit on the unmodified STM form domain $D(F_\alpha)$ and establishes the master lower bound (Theorem~\ref{thm:master}). Section~\ref{sec:bounds} combines Theorem~\ref{thm:master} with the Berezin--Li--Yau inequality to prove Theorems~\ref{thm:bertsch}--\ref{thm:2d}. Section~\ref{sec:optimality} establishes the global optimality result (Theorem~\ref{thm:optimality}).
+\end{remark}
+
+During the preparation and submission of this manuscript, we learned of three
+December 2026 preprints on the three-dimensional Bertsch parameter, by
+Neko2333OWO~\cite{Neko26a} (with the sequel~\cite{Neko26b}),
+Matuzas~\cite{Matuzas26}, and Wu and Peng~\cite{WuPeng26}. Our proofs were
+found independently, and this paper covers new ground: two dimensions, the full
+majority Fermi pressure of strongly polarized gases, and a proof that for
+balanced gases the method cannot beat the shared constant.
+Specifically, Neko2333OWO~\cite{Neko26a} proves a lower bound at unitarity for
+the explicit Finco--Teta form, for all $N,M\ge1$ and on every measurable set of
+finite volume, with the same balanced constant $t_*^{10/3}$; as $M/N\to0$ this
+bound retains the fraction $2^{-2/3}t_*^{10/3}\approx0.130$ of the free energy.
+The sequel~\cite{Neko26b} proves a Lieb--Thirring inequality on the whole
+space, which we do not establish here. Matuzas~\cite{Matuzas26} uses Goto's
+form in three dimensions and proves, for balanced gases, the same constant at
+unitarity and a lower curve across the whole BCS--BEC crossover, including the
+weak-attraction term $-\frac{10}{9\pi}k_F|a_s|$. For balanced gases in three
+dimensions that paper goes farther than ours: it also proves the upper bound
+$\xi_B<0.5907$, bounds on the contact, the molecular branch at low density, and
+a bound for the dilute Hubbard model. Its bound for unequal
+populations~\cite[Eq.~(6.6)]{Matuzas26} retains the fraction $t_*^{10/3}$ of the
+free energy in the strongly polarized limit. Wu and Peng~\cite{WuPeng26} prove
+$0.2067<\xi<0.591$ for a family of balanced resonant lattice gases in three
+dimensions and leave the identification with a continuum model open. They also
+show that their lower constant is optimal under the scalar constraints that
+they impose on the momentum occupation and the interaction energy. In
+comparison, Theorem~\ref{thm:polarized} raises the retained fraction to~$1$ in
+the strongly polarized limit, Theorem~\ref{thm:2d} treats two dimensions, which
+none of these papers considers, and Theorem~\ref{thm:optimality} shows that for
+balanced gases at unitarity $t_*^{10/3}$ is the best constant that the lower
+bound~\eqref{eq:B-intro} can give, and finds the only splitting that attains it,
+among all admissible splittings, which may differ between the two species.
+
+\section{Lattice stability with species-dependent modified dispersions}\label{sec:lattice}
+
+In this section we extend the lattice spin-reflection positivity argument of Goto~\cite[Section~2]{Goto26} (originating in Lieb~\cite{Lieb89}) to arbitrary nonnegative, real-symmetric, translation-invariant one-particle dispersions shared by both spins (Proposition~\ref{prop:lattice-NN}), and then use singular-value decoupling to obtain an energy comparison for species-dependent dispersions that may differ between the two fermion species (Proposition~\ref{prop:lattice-NM}).
+
+Let $d \in \{2, 3\}$ and let $a > 0$ be the lattice spacing. On the infinite lattice $\mathbb{Z}_a^d := a\mathbb{Z}^d$, let $\mathcal{H}_a := \ell^2(\mathbb{Z}_a^d)$ with inner product $\langle u, v \rangle_{\mathcal{H}_a} := a^d \sum_{x \in \mathbb{Z}_a^d} u(x)^* v(x)$ and orthonormal basis $e_x(y) := a^{-d/2}\delta_{xy}$. Let $B_a := (-\pi/a, \pi/a]^d$ be the Brillouin zone and
+\begin{equation}\label{eq:Ea}
+ E_a(p) := \frac{2}{a^2} \sum_{\nu=1}^d \bigl(1 - \cos(p_\nu a)\bigr), \qquad p \in B_a,
+\end{equation}
+be the symbol of the discrete Laplacian $-\Delta_a$.
+
+For each spin species $\sigma \in \{\uparrow, \downarrow\}$, let $h_\sigma : B_a \to [0, \infty)$ be a bounded measurable function that is even almost everywhere ($h_\sigma(-p) = h_\sigma(p)$ for a.e.\ $p \in B_a$) and satisfies $0 \le h_\sigma(p) \le E_a(p)$ for a.e.\ $p \in B_a$, and define the modified dispersion
+\begin{equation}\label{eq:Etilde}
+ \widetilde{E}_{a,\sigma}(p) := E_a(p) - h_\sigma(p) \ge 0.
+\end{equation}
+Since $\widetilde{E}_{a,\sigma}$ is real-valued, bounded, and even, its Fourier multiplier $\widetilde{T}_{a,\sigma}$ on $\mathcal{H}_a$ has real, symmetric matrix elements
+\[
+ \tilde{t}^{(\sigma)}_{xy} := \langle e_x, \widetilde{T}_{a,\sigma} e_y \rangle_{\mathcal{H}_a} = \frac{a^d}{(2\pi)^d} \int_{B_a} \widetilde{E}_{a,\sigma}(p) e^{\mathrm{i} p \cdot (x - y)}\, dp \in \mathbb{R}, \qquad \tilde{t}^{(\sigma)}_{xy} = \tilde{t}^{(\sigma)}_{yx}.
+\]
+For any $\lambda > 0$, the resolvent $\widetilde{G}_{a,\sigma,\lambda} := (\widetilde{T}_{a,\sigma} + \lambda)^{-1}$ is a bounded, strictly positive-definite, real-symmetric operator on $\mathcal{H}_a$ with diagonal matrix element
+\begin{equation}\label{eq:Itilde}
+ \widetilde{I}_{a,\sigma}(\lambda) := \langle e_x, \widetilde{G}_{a,\sigma,\lambda} e_x \rangle_{\mathcal{H}_a} = a^d \int_{B_a} \frac{dp}{(2\pi)^d} \frac{1}{\widetilde{E}_{a,\sigma}(p) + \lambda} > 0,
+\end{equation}
+independent of $x \in \mathbb{Z}_a^d$.
+
+On the $N + M$ fermion Hilbert space $\mathcal{H}_a^{(N,M)} := (\bigwedge^N \mathcal{H}_a) \otimes (\bigwedge^M \mathcal{H}_a)$, let $c_{x\sigma}^\dagger, c_{x\sigma}$ denote the canonical fermion creation and annihilation operators and $n_{x\sigma} := c_{x\sigma}^\dagger c_{x\sigma}$. For $U \ge 0$, define the modified attractive lattice Hamiltonian
+\begin{equation}\label{eq:Htilde}
+ \widetilde{H}_a^{(N,M)}(U) := \widetilde{H}_{\mathrm{hop},a} - U \sum_{x \in \mathbb{Z}_a^d} n_{x\uparrow} n_{x\downarrow}, \qquad \widetilde{H}_{\mathrm{hop},a} := \sum_{\sigma \in \{\uparrow, \downarrow\}} \sum_{x, y \in \mathbb{Z}_a^d} \tilde{t}^{(\sigma)}_{xy} c_{x\sigma}^\dagger c_{y\sigma}.
+\end{equation}
+
+\begin{proposition}[Modified lattice stability for $N + N$ systems]\label{prop:lattice-NN}
+Assume $h_\uparrow = h_\downarrow =: h$ and write $\widetilde{I}_a(\lambda) := \widetilde{I}_{a,\uparrow}(\lambda)$. For any $N \ge 1$, $a > 0$, $\lambda > 0$, and $0 \le U \le 2 / \widetilde{I}_a(\lambda)$, we have
+\begin{equation}\label{eq:lattice-NN}
+ \widetilde{H}_a^{(N,N)}(U) \ge -2N\lambda \qquad \text{on } \mathcal{H}_a^{(N,N)}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We follow~\cite[Proposition~2.1]{Goto26}, verifying that only real symmetry and positivity of the one-particle kinetic operator are used, and handle arbitrary bounded measurable even $h$ via continuous approximation on odd tori.
+
+\emph{Step 1: Continuous $h \in C(\overline{B_a})$ on finite odd tori.} Assume first that $h$ extends continuously to $\overline{B_a} = [-\pi/a, \pi/a]^d$ with $h(-p) = h(p)$ and $0 \le h(p) \le E_a(p)$. Fix an integer $L \ge 1$ large enough that $(2L+1)^d \ge N$ and pass to the odd finite torus $\Lambda = (\mathbb{Z}_a / ((2L+1)\mathbb{Z}_a))^d$ (in this section $\Lambda$ always denotes this torus), whose dual lattice
+\[
+ \Lambda^* = \left\{p \in \mathbb{R}^d : p_\nu = \frac{2\pi n_\nu}{a(2L+1)},\; n_\nu \in \{-L, \dots, L\}\right\} \subset \left(-\frac{\pi}{a}, \frac{\pi}{a}\right)^d
+\]
+satisfies $-\Lambda^* = \Lambda^*$ identically without Brillouin-zone boundary wraparound. Define the finite-volume kinetic operator $\widetilde{T}_a^{(\Lambda)}$ on $\ell^2(\Lambda)$ by Fourier multiplication by $\widetilde{E}_a(p)$ on $\Lambda^*$. Its matrix elements
+\[
+ \tilde{t}^{(\Lambda)}_{xy} = \frac{1}{|\Lambda|} \sum_{p \in \Lambda^*} \widetilde{E}_a(p) e^{\mathrm{i} p \cdot (x - y)}
+\]
+are real and symmetric because $-\Lambda^* = \Lambda^*$ and $\widetilde{E}_a(-p) = \widetilde{E}_a(p)$ on $\Lambda^*$, and for any $\mu > 0$ its resolvent $G := (\widetilde{T}_a^{(\Lambda)} + \mu)^{-1}$ is strictly positive definite with constant diagonal entry
+\[
+ G_{xx}^{(\Lambda)}(\mu) = \frac{1}{|\Lambda|} \sum_{p \in \Lambda^*} \frac{1}{\widetilde{E}_a(p) + \mu}.
+\]
+Because $\widetilde{E}_a \in C(\overline{B_a})$, Riemann-sum convergence yields $\tilde{t}^{(\Lambda)}_{xy} \to \tilde{t}_{xy}$ for every $x, y \in \mathbb{Z}_a^d$ and $G_{xx}^{(\Lambda)}(\mu) \to \widetilde{I}_a(\mu)$ as $L \to \infty$.
+
+Fix a total ordering on $\Lambda$ and expand any state $\psi \in \mathcal{F}_\Lambda^{(N,N)}$, where $\mathcal{F}_\Lambda^{(N,M)} := (\bigwedge^N \ell^2(\Lambda)) \otimes (\bigwedge^M \ell^2(\Lambda))$, as $\psi = \sum_{|A|=|B|=N} W_{AB} \psi_A \otimes \psi_B$, where $\psi_A = \prod_{x \in A} c_x^\dagger |0\rangle$ in increasing order. Let $K$ be the second quantization of $\widetilde{T}_a^{(\Lambda)}$ on $\bigwedge^N \ell^2(\Lambda)$ and $(L_x)_{AB} = \langle \psi_A, n_x \psi_B \rangle$. Because $\tilde{t}^{(\Lambda)}_{xy} \in \mathbb{R}$ is symmetric, $K$ is real and symmetric, and the eigenvalue equation $\widetilde{H}_a^{(\Lambda)} \psi = E \psi$ takes the matrix form
+\[
+ \widetilde{Q}_a^{(\Lambda)}(W) := K W + W K - U \sum_{x \in \Lambda} L_x W L_x = E W.
+\]
+Since $K$ and $L_x$ are real symmetric, $\widetilde{Q}_a^{(\Lambda)}(W^\dagger) = \widetilde{Q}_a^{(\Lambda)}(W)^\dagger$, so we may take $W = W^\dagger$. Writing the spectral decomposition $W = \sum_j \lambda_j |w_j\rangle\langle w_j|$ gives
+\[
+ \operatorname{Tr}(W L_x W L_x) = \sum_{i,j} \lambda_i \lambda_j |\langle w_i, L_x w_j \rangle|^2 \le \operatorname{Tr}(|W| L_x |W| L_x),
+\]
+so $\langle \psi, \widetilde{H}_a^{(\Lambda)} \psi \rangle \ge \operatorname{Tr}(K |W|^2 + |W|^2 K - U \sum_x |W| L_x |W| L_x)$. Hence a normalized ground state may be chosen with $W \ge 0$ and $\operatorname{Tr}(W^2) = 1$.
+
+Let $G_n := \bigwedge^n G$ on $\bigwedge^n \ell^2(\Lambda)$ (with $G_0 = 1$). Since $G > 0$, we have $G_N > 0$. From the identity $\widetilde{T}_a^{(\Lambda)} G + G \widetilde{T}_a^{(\Lambda)} = 2 - 2\mu G$, second quantization yields $\{K, G_N\} = 2 \sum_{x \in \Lambda} c_x^\dagger G_{N-1} c_x - 2N\mu G_N$. Using $c_x G_N = G_{N-1} C(G e_x)$ and $G_{N-1} c_x^\dagger = C^\dagger(G e_x) G_{N-2}$ for $N \ge 2$ (and $c_x G_1 c_x^\dagger = G_{xx}^{(\Lambda)}(\mu)$ for $N = 1$), where $C^\dagger(\varphi) := a^{d/2}\sum_{y\in\Lambda} \varphi(y) c_y^\dagger$ and $C(\varphi)$ is its adjoint, we obtain (with the $G_{N-2}$ term absent for $N = 1$)
+\begin{align*}
+ \widetilde{Q}_a^{(\Lambda)}(G_N)
+ &= 2 \sum_{x \in \Lambda} c_x^\dagger G_{N-1} c_x - 2N\mu G_N - U \sum_{x \in \Lambda} c_x^\dagger \Bigl[ G_{xx}^{(\Lambda)}(\mu) G_{N-1} - C^\dagger(G e_x) G_{N-2} C(G e_x) \Bigr] c_x \\
+ &\ge \sum_{x \in \Lambda} \bigl(2 - U G_{xx}^{(\Lambda)}(\mu)\bigr) c_x^\dagger G_{N-1} c_x - 2N\mu G_N \ge -2N\mu G_N
+\end{align*}
+whenever $U G_{xx}^{(\Lambda)}(\mu) \le 2$ (using $C^\dagger(G e_x) G_{N-2} C(G e_x) \ge 0$ and $c_x^\dagger G_{N-1} c_x \ge 0$). Taking the trace against $W \ge 0$ gives $E_{\mathrm{GS}}^{(\Lambda)} \operatorname{Tr}(W G_N) = \operatorname{Tr}(W \widetilde{Q}_a^{(\Lambda)}(G_N)) \ge -2N\mu \operatorname{Tr}(W G_N)$, hence the finite-torus bound
+\begin{equation}\label{eq:torus-NN}
+ \widetilde{H}_a^{(\Lambda)}(U) \ge -2N\mu \qquad \text{whenever } 0 \le U G_{xx}^{(\Lambda)}(\mu) \le 2,
+\end{equation}
+since $\operatorname{Tr}(W G_N) > 0$.
+
+Now fix $\lambda > 0$ and $0 \le U \le 2 / \widetilde{I}_a(\lambda)$. For any $\mu > \lambda$, strict decrease of $\widetilde{I}_a$ implies $\widetilde{I}_a(\mu) < \widetilde{I}_a(\lambda)$, so $U G_{xx}^{(\Lambda)}(\mu) \le 2$ for all sufficiently large $L$. For any finitely supported $\psi \in \mathcal{H}_a^{(N,N)}$, viewing $\psi$ on $\Lambda$ for large $L$ gives $\langle \psi, \widetilde{H}_a^{(N,N)}(U) \psi \rangle = \lim_{L \to \infty} \langle \psi, \widetilde{H}_a^{(\Lambda)}(U) \psi \rangle \ge -2N\mu \|\psi\|^2$ (since $\tilde{t}^{(\Lambda)}_{xy} \to \tilde{t}_{xy}$ on the finite support of $\psi$). Letting $\mu \searrow \lambda$ and using density of finitely supported states yields~\eqref{eq:lattice-NN} for continuous $h$.
+
+\emph{Step 2: General bounded measurable even $h$.} Given arbitrary measurable even $0 \le h \le E_a$ on $B_a$, choose $g_n \in C(\overline{B_a})$ with $\|g_n - h\|_{L^1(B_a)} \to 0$ and set
+\[
+ h_n(p) := \min\Bigl(\max\Bigl(\tfrac{1}{2}\bigl(g_n(p) + g_n(-p)\bigr),\, 0\Bigr),\, E_a(p)\Bigr) \in C(\overline{B_a}).
+\]
+Then each $h_n$ is continuous, even, satisfies $0 \le h_n \le E_a$, and obeys $|h_n(p) - h(p)| \le \frac{1}{2}|g_n(p) - h(p)| + \frac{1}{2}|g_n(-p) - h(-p)|$ for a.e.\ $p \in B_a$, so $\|h_n - h\|_{L^1(B_a)} \le \|g_n - h\|_{L^1(B_a)} \to 0$. Consequently, the matrix elements satisfy $\tilde{t}^{(n)}_{xy} \to \tilde{t}_{xy}$ for all $x, y \in \mathbb{Z}_a^d$ and the diagonal resolvents satisfy $\widetilde{I}_a^{(n)}(\lambda) \to \widetilde{I}_a(\lambda)$ (since $|(\widetilde{E}_a^{(n)} + \lambda)^{-1} - (\widetilde{E}_a + \lambda)^{-1}| \le \lambda^{-2}|h_n - h|$). Setting $U_n := \min\bigl(U,\, 2/\widetilde{I}_a^{(n)}(\lambda)\bigr) \to U$, applying Step~1 to $h_n$ on any finitely supported $\psi \in \mathcal{H}_a^{(N,N)}$, and passing to $n \to \infty$ followed by density of finitely supported states establishes~\eqref{eq:lattice-NN} in full generality.
+\end{proof}
+
+\begin{proposition}[Species-dependent modified lattice stability for $N + M$ systems]\label{prop:lattice-NM}
+Let $h_\uparrow, h_\downarrow : B_a \to [0, \infty)$ be bounded, measurable, even functions with $0 \le h_\sigma(p) \le E_a(p)$. For any $N, M \ge 1$, $a > 0$, and $\lambda_\uparrow, \lambda_\downarrow > 0$, if
+\begin{equation}\label{eq:U-NM}
+ 0 \le U \le \frac{2}{\sqrt{\widetilde{I}_{a,\uparrow}(\lambda_\uparrow)\,\widetilde{I}_{a,\downarrow}(\lambda_\downarrow)}},
+\end{equation}
+then
+\begin{equation}\label{eq:lattice-NM}
+ \widetilde{H}_a^{(N,M)}(U) \ge -N\lambda_\uparrow - M\lambda_\downarrow \qquad \text{on } \mathcal{H}_a^{(N,M)}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Assume first that $h_\uparrow, h_\downarrow \in C(\overline{B_a})$, and work on the odd finite torus $\Lambda = (\mathbb{Z}_a / ((2L+1)\mathbb{Z}_a))^d$ with $L \ge 1$ chosen large enough that $(2L+1)^d \ge \max(N, M)$. Representing $\psi \in \mathcal{F}_\Lambda^{(N,M)}$ by a matrix $W : \bigwedge^M \ell^2(\Lambda) \to \bigwedge^N \ell^2(\Lambda)$, the energy functional is
+\[
+ \mathcal{E}_{N,M,U}(W) = \operatorname{Tr}\bigl(K_N^{(\uparrow)} W W^\dagger\bigr) + \operatorname{Tr}\bigl(K_M^{(\downarrow)} W^\dagger W\bigr) - U \sum_{x \in \Lambda} \operatorname{Tr}\bigl(W^\dagger L_x^{(N)} W L_x^{(M)}\bigr),
+\]
+where $K_N^{(\uparrow)}$ and $K_M^{(\downarrow)}$ are the second quantizations of $\widetilde{T}_{a,\uparrow}^{(\Lambda)}$ on $\bigwedge^N \ell^2(\Lambda)$ and $\widetilde{T}_{a,\downarrow}^{(\Lambda)}$ on $\bigwedge^M \ell^2(\Lambda)$, respectively. Set $A := (W W^\dagger)^{1/2}$ and $B := (W^\dagger W)^{1/2}$, and write the singular value decomposition $W = \sum_n \mu_n |\varphi_n\rangle\langle\psi_n|$. Because $A^2 = W W^\dagger$ and $B^2 = W^\dagger W$, the kinetic terms split identically:
+\[
+ \operatorname{Tr}\bigl(K_N^{(\uparrow)} W W^\dagger\bigr) + \operatorname{Tr}\bigl(K_M^{(\downarrow)} W^\dagger W\bigr) = \operatorname{Tr}\bigl(K_N^{(\uparrow)} A^2\bigr) + \operatorname{Tr}\bigl(K_M^{(\downarrow)} B^2\bigr).
+\]
+As in~\cite[Proposition~2.2]{Goto26}, for every $s > 0$ the inequality $2 \operatorname{Re}(w^* z) \le s |z|^2 + s^{-1}|w|^2$ yields
+\[
+ 2 \operatorname{Tr}\bigl(W^\dagger L_x^{(N)} W L_x^{(M)}\bigr) \le s \operatorname{Tr}\bigl(A L_x^{(N)} A L_x^{(N)}\bigr) + s^{-1} \operatorname{Tr}\bigl(B L_x^{(M)} B L_x^{(M)}\bigr),
+\]
+so that
+\[
+ \mathcal{E}_{N,M,U}(W) \ge \frac{1}{2} \mathcal{E}_{N,N,sU}^{(\uparrow)}(A) + \frac{1}{2} \mathcal{E}_{M,M,U/s}^{(\downarrow)}(B),
+\]
+where $\mathcal{E}_{N,N,sU}^{(\uparrow)}$ uses the single-species dispersion $\widetilde{E}_{a,\uparrow}$ on both spin copies and $\mathcal{E}_{M,M,U/s}^{(\downarrow)}$ uses $\widetilde{E}_{a,\downarrow}$ on both spin copies. Notice that the two dispersions decouple completely. Following~\cite[Corollary~2.3]{Goto26}, setting
+\[
+ s := \left(\frac{\widetilde{I}_{a,\downarrow}(\lambda_\downarrow)}{\widetilde{I}_{a,\uparrow}(\lambda_\uparrow)}\right)^{1/2}
+\]
+ensures $sU \le 2/\widetilde{I}_{a,\uparrow}(\lambda_\uparrow)$ and $U/s \le 2/\widetilde{I}_{a,\downarrow}(\lambda_\downarrow)$. For any $\mu_\uparrow > \lambda_\uparrow$ and $\mu_\downarrow > \lambda_\downarrow$, strict decrease of $\widetilde{I}_{a,\sigma}$ and Riemann-sum convergence give $sU G_{xx}^{(\Lambda,\uparrow)}(\mu_\uparrow) \le 2$ and $(U/s) G_{xx}^{(\Lambda,\downarrow)}(\mu_\downarrow) \le 2$ for all sufficiently large $L$. Applying the finite-torus bound~\eqref{eq:torus-NN} to each species separately gives
+\[
+ \mathcal{E}_{N,M,U}(W) \ge \frac{1}{2}(-2N\mu_\uparrow)\operatorname{Tr}(A^2) + \frac{1}{2}(-2M\mu_\downarrow)\operatorname{Tr}(B^2) = -(N\mu_\uparrow + M\mu_\downarrow)\|\psi\|^2,
+\]
+since $\operatorname{Tr}(A^2) = \operatorname{Tr}(B^2) = \operatorname{Tr}(W^\dagger W) = \|\psi\|^2$. Letting $L \to \infty$ on any finitely supported $\psi \in \mathcal{H}_a^{(N,M)}$, then $\mu_\sigma \searrow \lambda_\sigma$, and extending to general bounded measurable even $h_\uparrow, h_\downarrow$ via the same $L^1(B_a)$ continuous approximation $h_{\sigma,n}$ and $U_n := \min\bigl(U,\, 2/\sqrt{\widetilde{I}_{a,\uparrow}^{(n)}(\lambda_\uparrow)\,\widetilde{I}_{a,\downarrow}^{(n)}(\lambda_\downarrow)}\bigr) \to U$ as in Step~2 of Proposition~\ref{prop:lattice-NN} completes the proof.
+\end{proof}
+
+\section{Continuum limit on the Skornyakov--Ter-Martirosyan form domain}\label{sec:continuum}
+
+We now pass from the lattice bound of Proposition~\ref{prop:lattice-NM} to the continuum Skornyakov--Ter-Martirosyan (STM) quadratic form $F_\alpha$ in dimensions $d \in \{2, 3\}$, following~\cite[Sections~3--4]{Goto26} and exploiting the fact that the subtracted kinetic piece $H_1$ is a bounded operator on $L^2(\mathbb{R}^{d(N+M)})$.
+
+\subsection{Bounded kinetic splitting on \texorpdfstring{$D(F_\alpha)$}{D(F\_alpha)}}
+Let $d \in \{2, 3\}$ and $N, M \ge 1$. For each $\sigma \in \{\uparrow, \downarrow\}$, let $h_\sigma : \mathbb{R}^d \to [0, \infty)$ be a measurable function (choosing a pointwise bounded even representative) satisfying
+\begin{equation}\label{eq:h-admissible}
+ h_\sigma(-p) = h_\sigma(p), \qquad 0 \le h_\sigma(p) \le \min(|p|^2, \eta_\sigma) \qquad \text{for all } p \in \mathbb{R}^d, \qquad \eta_\sigma := \|h_\sigma\|_\infty < \infty.
+\end{equation}
+(In our main bounds, $h_\sigma(p) = \min(|p|^2, \kappa_\sigma^2)$ has $\eta_\sigma = \kappa_\sigma^2$.)
+
+On $\mathcal{H} = L^2_{\mathrm{as}}(\mathbb{R}^{dN}) \otimes L^2_{\mathrm{as}}(\mathbb{R}^{dM})$, define the bounded self-adjoint operator
+\begin{equation}\label{eq:H1-def}
+ H_1 := \sum_{i=1}^N h_\uparrow(-\mathrm{i}\nabla_{x_i}) + \sum_{j=1}^M h_\downarrow(-\mathrm{i}\nabla_{y_j}),
+\end{equation}
+which satisfies $0 \le H_1 \le N \|h_\uparrow\|_\infty + M \|h_\downarrow\|_\infty$. Let $H_0 := -\sum_{i=1}^N \Delta_{x_i} - \sum_{j=1}^M \Delta_{y_j}$ be the free Laplacian and define the modified continuum kinetic operator
+\[
+ \widetilde{H}_0 := H_0 - H_1 \ge 0,
+\]
+whose Fourier multiplier is $\widetilde{E}(p_N, k_M) := \sum_{i=1}^N \widetilde{E}_\uparrow(p_i) + \sum_{j=1}^M \widetilde{E}_\downarrow(k_j)$ with $\widetilde{E}_\sigma(p) := |p|^2 - h_\sigma(p) \ge 0$. For $\mu > 0$, let $G_\mu := (H_0 + \mu)^{-1}$ and $\widetilde{G}_\mu := (\widetilde{H}_0 + \mu)^{-1}$.
+
+Following~\cite[pp.~2--3]{Goto26}, write $P_{ij} := p_i + k_j$ and define the admissible symmetric surface-charge subspace
+\[
+\begin{aligned}
+ \mathcal{D}_d^{\mathrm{sym}} := \biggl\{\xi = (\xi_{ij}) \in \bigoplus_{(i,j)} D_d :{}& \hat\xi_{ij}(q, \hat{p}_i, \hat{k}_j) = (-1)^{i+j} \hat\xi_{11}(q, \hat{p}_i, \hat{k}_j) \\
+ &\text{is separately antisymmetric in } \hat{p}_i \text{ and in } \hat{k}_j\biggr\},
+\end{aligned}
+\]
+where $D_3 = H^{1/2}(\mathbb{R}^{3(N+M-1)})$ and $D_2 = \{\xi_{ij} \in L^2(\mathbb{R}^{2(N+M-1)}) : \int \ln(2 + |\mathbf{P}|^2)|\hat\xi_{ij}(\mathbf{P})|^2 d\mathbf{P} < \infty\}$. The potential $G_\mu \xi$ has Fourier transform $\widehat{G_\mu \xi}(p_N, k_M) := (2\pi)^{-d/2} G_\mu(p_N, k_M) \sum_{(i,j)} \hat\xi_{ij}(P_{ij}, \hat{p}_i, \hat{k}_j)$ (and analogously for $\widetilde{G}_\mu \xi$), and every $\psi \in D(F_\alpha)$ admits a unique decomposition $\psi = \varphi_\mu + G_\mu \xi$ with $\varphi_\mu \in \mathcal{H} \cap H^1(\mathbb{R}^{d(N+M)})$ and $\xi \in \mathcal{D}_d^{\mathrm{sym}}$~\cite[Eq.~(1.3) and the text after Eq.~(1.7)]{Goto26}.
+
+\begin{lemma}[Unmodified STM form domain and shifted charge form]\label{lem:domain}
+For every $\mu > 0$ and every $\xi \in \mathcal{D}_d^{\mathrm{sym}}$, the difference $(\widetilde{G}_\mu - G_\mu)\xi$ lies in $\mathcal{H} \cap H^1(\mathbb{R}^{d(N+M)})$. Consequently, every $\psi = \varphi_\mu + G_\mu \xi \in D(F_\alpha)$ admits the unique decomposition $\psi = \tilde\varphi_\mu + \widetilde{G}_\mu \xi$ with $\tilde\varphi_\mu := \varphi_\mu - (\widetilde{G}_\mu - G_\mu)\xi \in \mathcal{H} \cap H^1(\mathbb{R}^{d(N+M)})$, and
+\begin{equation}\label{eq:F-shifted}
+ F_\alpha[\psi] - \langle \psi, H_1 \psi \rangle = \bigl\|(\widetilde{H}_0 + \mu)^{1/2} \tilde\varphi_\mu\bigr\|_2^2 - \mu \|\psi\|_2^2 + \widetilde{T}_\mu[\xi] - \frac{\alpha}{8\pi} \|\xi\|_2^2,
+\end{equation}
+where the shifted charge form $\widetilde{T}_\mu$ is given for $\xi \in \mathcal{S} \subset \mathcal{D}_d^{\mathrm{sym}}$ (symmetric charges with smooth compactly supported Fourier transforms $\hat\xi_{ij} \in C_c^\infty(\mathbb{R}^{d(N+M-1)})$, as in~\cite[Section~3]{Goto26}) by
+\begin{equation}\label{eq:Ttilde-def}
+\begin{aligned}
+ \widetilde{T}_\mu[\xi] &:= T_\mu[\xi] - \bigl\langle \xi, (\widetilde{G}_\mu - G_\mu)\xi \bigr\rangle_{\Gamma} \\
+ &\phantom{:}= T_\mu[\xi] - \int_{\mathbb{R}^{d(N+M)}} \frac{dp_N\, dk_M}{(2\pi)^d} \bigl(\widetilde{G}_\mu(p_N, k_M) - G_\mu(p_N, k_M)\bigr) \biggl|\sum_{(i,j)} \hat\xi_{ij}(P_{ij}, \hat{p}_i, \hat{k}_j)\biggr|^2,
+\end{aligned}
+\end{equation}
+and extends continuously to all $\xi \in \mathcal{D}_d^{\mathrm{sym}}$.
+\end{lemma}
+
+\begin{proof}
+First note that for every $\xi \in \bigoplus_{(i,j)} L^2(\mathbb{R}^{d(N+M-1)})$, we have $G_\mu \xi \in L^2(\mathbb{R}^{d(N+M)})$: changing variables $p_i = P_{ij}/2 + q$ and $k_j = P_{ij}/2 - q$ in each term gives $|p_i|^2 + |k_j|^2 = \frac{1}{2}|P_{ij}|^2 + 2|q|^2$ and hence
+\[
+ \|G_\mu \xi_{ij}\|_2^2 = \int_{\mathbb{R}^{d(N+M-1)}} dP_{ij}\, d\hat{p}_i\, d\hat{k}_j\, |\hat\xi_{ij}|^2 \int_{\mathbb{R}^d} \frac{dq}{(2\pi)^d} \frac{1}{(2|q|^2 + A^2)^2} \le C_{d,\mu} \|\xi_{ij}\|_2^2,
+\]
+where $A^2 := \frac{1}{2}|P_{ij}|^2 + \sum_{l \ne i}|p_l|^2 + \sum_{m \ne j}|k_m|^2 + \mu \ge \mu$, with $C_{3,\mu} = (16\pi\sqrt{2\mu})^{-1}$ (as in~\cite[Eq.~(5.5)]{Goto26}) and $C_{2,\mu} = (8\pi\mu)^{-1}$.
+
+Since $0 \le H_1 \le \|H_1\|$ commutes with $H_0$, we have $H_0 + \mu \le \widetilde{H}_0 + \|H_1\| + \mu \le (1 + \|H_1\|/\mu)(\widetilde{H}_0 + \mu)$, so $(H_0 + \mu)^{1/2} \widetilde{G}_\mu$ is a bounded operator on $L^2(\mathbb{R}^{d(N+M)})$. By the resolvent identity $\widetilde{G}_\mu - G_\mu = \widetilde{G}_\mu H_1 G_\mu$, it follows directly that
+\[
+ (H_0 + \mu)^{1/2}(\widetilde{G}_\mu - G_\mu)\xi = \bigl[(H_0 + \mu)^{1/2}\widetilde{G}_\mu\bigr] H_1 (G_\mu \xi) \in L^2(\mathbb{R}^{d(N+M)}),
+\]
+that is, $(\widetilde{G}_\mu - G_\mu)\xi \in \mathcal{H} \cap H^1(\mathbb{R}^{d(N+M)})$ (antisymmetry in $\mathcal{H}$ is preserved because $\xi \in \mathcal{D}_d^{\mathrm{sym}}$ ensures $G_\mu\xi \in \mathcal{H}$ and $H_1$ is symmetric in the $\uparrow$ and $\downarrow$ variables separately). Similarly, $\widetilde{G}_\mu \xi = G_\mu \xi + (\widetilde{G}_\mu - G_\mu)\xi \in \mathcal{H}$, and
+\[
+ \bigl\langle \xi, (\widetilde{G}_\mu - G_\mu)\xi \bigr\rangle_{\Gamma} = \langle G_\mu \xi, H_1 \widetilde{G}_\mu \xi \rangle = \langle H_1^{1/2} G_\mu \xi, H_1^{1/2} \widetilde{G}_\mu \xi \rangle
+\]
+is bounded by $C'_{d,\mu,N,M,\|H_1\|} \|\xi\|_2^2$ (depending on the fixed splitting bound $\|H_1\|$, e.g., $C'_{d,\mu,N,M,\|H_1\|} = NM C_{d,\mu} \|H_1\|(1 + \|H_1\|/\mu)$), hence continuous on $\mathcal{D}_d^{\mathrm{sym}}$.
+
+To verify~\eqref{eq:F-shifted}, set $w := (\widetilde{G}_\mu - G_\mu)\xi = \widetilde{G}_\mu H_1 G_\mu \xi \in \mathcal{H} \cap H^1$, so that $\tilde\varphi_\mu = \varphi_\mu - w$ and $(\widetilde{H}_0 + \mu) w = H_1 G_\mu \xi$. Expanding $\bigl\|(\widetilde{H}_0 + \mu)^{1/2}(\varphi_\mu - w)\bigr\|_2^2$ directly in the form sense gives:
+\begin{align*}
+ \bigl\|(\widetilde{H}_0 + \mu)^{1/2}(\varphi_\mu - w)\bigr\|_2^2
+ &= \bigl\|(H_0 + \mu)^{1/2}\varphi_\mu\bigr\|_2^2 - \langle \varphi_\mu, H_1 \varphi_\mu \rangle - 2\operatorname{Re}\langle \varphi_\mu, H_1 G_\mu \xi \rangle + \langle w, H_1 G_\mu \xi \rangle.
+\end{align*}
+Since $\psi = \varphi_\mu + G_\mu \xi$, we have
+\[
+ \langle \psi, H_1 \psi \rangle = \langle \varphi_\mu, H_1 \varphi_\mu \rangle + 2\operatorname{Re}\langle \varphi_\mu, H_1 G_\mu \xi \rangle + \langle G_\mu \xi, H_1 G_\mu \xi \rangle.
+\]
+Adding the two identities and noting that $w + G_\mu \xi = \widetilde{G}_\mu \xi$, we obtain
+\[
+ \bigl\|(\widetilde{H}_0 + \mu)^{1/2}\tilde\varphi_\mu\bigr\|_2^2 - \langle G_\mu \xi, H_1 \widetilde{G}_\mu \xi \rangle = \bigl\|(H_0 + \mu)^{1/2}\varphi_\mu\bigr\|_2^2 - \langle \psi, H_1 \psi \rangle.
+\]
+Since $\langle G_\mu \xi, H_1 \widetilde{G}_\mu \xi \rangle = \langle \xi, (\widetilde{G}_\mu - G_\mu)\xi \rangle_{\Gamma}$, substituting into~\cite[Eq.~(1.3)]{Goto26} yields~\eqref{eq:F-shifted}--\eqref{eq:Ttilde-def}.
+\end{proof}
+
+\subsection{Continuum limit of the modified charge form}
+For $a > 0$, define the lattice restriction $h_{a,\sigma}(p) := \min(h_\sigma(p), E_a(p))$ on $B_a$, so that $0 \le h_{a,\sigma}(p) \le E_a(p)$ is bounded, measurable, and even, and $\widetilde{E}_{a,\sigma}(p) := E_a(p) - h_{a,\sigma}(p) \ge 0$ satisfies $\widetilde{E}_{a,\sigma}(p) \to \widetilde{E}_\sigma(p)$ pointwise as $a \searrow 0$. Because $E_a(p) \ge \frac{4}{\pi^2}|p|^2$ on $B_a$ and $0 \le h_\sigma(p) \le \eta_\sigma$, setting $R_\sigma := \max(1, \pi\sqrt{\eta_\sigma}) \ge 1$ ensures that for all $p \in B_a$ with $|p| \ge R_\sigma$ we have $E_a(p) \ge 4\eta_\sigma \ge h_\sigma(p)$, hence $h_{a,\sigma}(p) = h_\sigma(p)$ and
+\begin{equation}\label{eq:Etilde-tail}
+ \widetilde{E}_{a,\sigma}(p) = E_a(p) - h_\sigma(p) \ge \frac{3}{4} E_a(p) \ge \frac{3}{\pi^2} |p|^2 \qquad \text{for all } p \in B_a \text{ with } |p| \ge R_\sigma.
+\end{equation}
+
+Let $T_a$ be the trace operator of~\cite[Section~3]{Goto26} ($d=3$) or~\cite[Section~4]{Goto26} ($d=2$), so that $\widetilde{H}_a^{(N,M)}(U) = \widetilde{H}_{\mathrm{hop},a} - U T_a^\dagger T_a$, and for $\xi \in \mathcal{S}$ denote by $\xi^a = (\xi_{ij}^a)$ its restriction $\xi_{ij}^a := \xi_{ij}|_{\Gamma_{ij}^a}$ to the lattice coincidence set $\Gamma_a = \bigsqcup_{(i,j)} \Gamma_{ij}^a$ as in~\cite[pp.~10--11]{Goto26}. Define the modified lattice charge operator
+\begin{equation}\label{eq:Ttilde-a}
+ \widetilde{T}_\mu^a := \begin{cases}
+  \dfrac{1}{a^3}\!\left[\dfrac{I_a(0)}{2} - T_a (\widetilde{H}_{\mathrm{hop},a} + \mu)^{-1} T_a^\dagger\right] & (d = 3), \\[10pt]
+  \dfrac{1}{a^2}\!\left[\dfrac{1}{2} I_a(B/2) - T_a (\widetilde{H}_{\mathrm{hop},a} + \mu)^{-1} T_a^\dagger\right] & (d = 2),
+ \end{cases}
+\end{equation}
+where $I_a(\lambda) := a^d \int_{B_a} \frac{dp}{(2\pi)^d}(E_a(p) + \lambda)^{-1}$ is the unmodified lattice diagonal resolvent.
+
+\begin{proposition}[Continuum limit of $\widetilde{T}_\mu^a$]\label{prop:cont-limit}
+For every $\mu > 0$ and every $\xi \in \mathcal{S}$,
+\begin{equation}\label{eq:Ttilde-conv}
+ \lim_{a \searrow 0} \bigl\langle \xi^a, \widetilde{T}_\mu^a \xi^a \bigr\rangle_{\ell^2(\Gamma_a)} = \widetilde{T}_\mu[\xi].
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Compare $\widetilde{T}_\mu^a$ directly with the unmodified lattice charge operator $T_\mu^a$ of~\cite[Eq.~(3.1) and Section~4]{Goto26}:
+\[
+ \widetilde{T}_\mu^a - T_\mu^a = -\frac{1}{a^d} T_a \Bigl[(\widetilde{H}_{\mathrm{hop},a} + \mu)^{-1} - (H_{\mathrm{hop},a} + \mu)^{-1}\Bigr] T_a^\dagger.
+\]
+By~\cite[Proposition~3.1 and Section~4]{Goto26}, $\lim_{a \searrow 0} \langle \xi^a, T_\mu^a \xi^a \rangle_{\ell^2(\Gamma_a)} = T_\mu[\xi]$. Thus it suffices to show that
+\[
+ \frac{1}{a^d} \bigl\langle \xi^a, T_a \bigl[(\widetilde{H}_{\mathrm{hop},a} + \mu)^{-1} - (H_{\mathrm{hop},a} + \mu)^{-1}\bigr] T_a^\dagger \xi^a \bigr\rangle_{\ell^2(\Gamma_a)} \xrightarrow[a \searrow 0]{} \bigl\langle \xi, (\widetilde{G}_\mu - G_\mu)\xi \bigr\rangle_\Gamma.
+\]
+By Parseval's identity (as in~\cite[pp.~11--12]{Goto26}), the left-hand side equals
+\[
+ \int_{B_a^{N+M}} \frac{dp_N\, dk_M}{(2\pi)^d} \left(\frac{1}{\widetilde{E}_a(p_N, k_M) + \mu} - \frac{1}{E_a(p_N, k_M) + \mu}\right) \biggl|\sum_{(i,j)} \hat\xi_{ij}^a(P_{ij}, \hat{p}_i, \hat{k}_j)\biggr|^2,
+\]
+where $\widetilde{E}_a(p_N, k_M) = \sum_l \widetilde{E}_{a,\uparrow}(p_l) + \sum_m \widetilde{E}_{a,\downarrow}(k_m)$ and $\hat\xi_{ij}^a$ is the $(2\pi/a)\mathbb{Z}^d$-periodic lattice Fourier transform of $\xi_{ij}^a$. Choose $R > 0$ so that $\operatorname{supp}\hat\xi_{ij} \subset (-R, R)^{d(N+M-1)}$ for all $(i,j)$, and take $a > 0$ small enough that $R < \pi/(2a)$. For $p_i, k_j \in B_a = (-\pi/a, \pi/a]^d$, the sum $P_{ij} = p_i + k_j$ lies in $(-2\pi/a, 2\pi/a]^d$, so Poisson summation gives
+\[
+ \hat\xi_{ij}^a(P_{ij}, \hat{p}_i, \hat{k}_j) = \sum_{m \in \{-1, 0, 1\}^d} \hat\xi_{ij}\!\left(P_{ij} - \frac{2\pi}{a} m,\, \hat{p}_i,\, \hat{k}_j\right).
+\]
+Because $0 \le E_a - \widetilde{E}_a \le \|H_1\|$, we have $E_a(p_N, k_M) \ge \frac{4}{\pi^2}(|p_N|^2 + |k_M|^2)$ and $\widetilde{E}_a + \mu \ge c_{\mu,\|H_1\|} (1 + |p_N|^2 + |k_M|^2)$ uniformly in $a > 0$, so the parenthetical resolvent difference $w_a(p_N, k_M) := (\widetilde{E}_a + \mu)^{-1} - (E_a + \mu)^{-1} \ge 0$ is bounded uniformly in $a > 0$ by $C_{\mu,\|H_1\|} (1 + |p_N|^2 + |k_M|^2)^{-2}$ (with constants depending on $\mu$ and the fixed norm $\|H_1\|$). Write $\sum_{(i,j)} \hat\xi_{ij}^a = S_0 + S_{\mathrm{umk}}$, where $S_0 := \sum_{(i,j)} \hat\xi_{ij}(P_{ij}, \hat{p}_i, \hat{k}_j)$ is the principal ($m = 0$) sum and $S_{\mathrm{umk}}$ collects all $m \ne 0$ branches. On the principal part, Cauchy--Schwarz across the $NM$ terms bounds $|S_0|^2 \le NM \sum_{(i,j)} |\hat\xi_{ij}|^2$, and each term $\hat\xi_{ij}(P_{ij}, \hat{p}_i, \hat{k}_j)$ is compactly supported in $(P_{ij}, \hat{p}_i, \hat{k}_j)$, leaving only the momentum $q = p_i$ at fixed $P_{ij}$ unbounded with $(1 + |q|^2)^{-2} \in L^1(\mathbb{R}^d)$ for $d \in \{2, 3\}$; hence $\int_{B_a^{N+M}} w_a |S_0|^2 \frac{dp_N dk_M}{(2\pi)^d} \to \langle \xi, (\widetilde{G}_\mu - G_\mu)\xi \rangle_\Gamma$ by dominated convergence. On each umklapp branch $m \ne 0$, $\|P_{ij} - \frac{2\pi}{a} m\|_\infty < R < \frac{\pi}{2a}$ forces $\|p_i + k_j\|_\infty > \frac{3\pi}{2a}$ and hence $\max(|p_i|, |k_j|) > \frac{3\pi}{4a}$, so $w_a \le C a^4$; integrating over $p_i \in B_a$ (volume $(2\pi/a)^d$) and the remaining variables shows that $\int_{B_a^{N+M}} w_a |S_{\mathrm{umk}}|^2 \frac{dp_N dk_M}{(2\pi)^d} \le C' a^{4 - d} \|\xi\|_2^2 \to 0$ as $a \searrow 0$ for both $d = 2$ and $d = 3$. By the weighted Cauchy--Schwarz inequality, the mixed principal--umklapp cross term is bounded by $O(a^{(4-d)/2}) \to 0$ as well. This establishes~\eqref{eq:Ttilde-conv}.
+\end{proof}
+
+\begin{theorem}[Master lower bound for $F_\alpha$ with modified dispersions]\label{thm:master}
+Let $d \in \{2, 3\}$, $N, M \ge 1$, and $\alpha \in \mathbb{R}$. Let $h_\uparrow, h_\downarrow : \mathbb{R}^d \to [0, \infty)$ be bounded, measurable, even functions satisfying~\eqref{eq:h-admissible}, and let $\lambda_\uparrow, \lambda_\downarrow > 0$. Define the convergent integrals
+\begin{equation}\label{eq:J-def}
+ J_{d,\sigma}(\lambda_\sigma) := \begin{cases}
+  \displaystyle \frac{1}{2} \int_{\mathbb{R}^3} \frac{dp}{(2\pi)^3} \left(\frac{1}{|p|^2} - \frac{1}{|p|^2 - h_\sigma(p) + \lambda_\sigma}\right) & (d = 3), \\[12pt]
+  \displaystyle \frac{1}{2} \int_{\mathbb{R}^2} \frac{dp}{(2\pi)^2} \left(\frac{1}{|p|^2 + B/2} - \frac{1}{|p|^2 - h_\sigma(p) + \lambda_\sigma}\right) & (d = 2).
+ \end{cases}
+\end{equation}
+If
+\begin{equation}\label{eq:master-cond}
+ \frac{1}{2}\Bigl(J_{d,\uparrow}(\lambda_\uparrow) + J_{d,\downarrow}(\lambda_\downarrow)\Bigr) \ge \frac{\alpha}{8\pi},
+\end{equation}
+then for every $\psi \in D(F_\alpha)$,
+\begin{equation}\label{eq:master-bound}
+ F_\alpha[\psi] \ge \langle \psi, H_1 \psi \rangle - (N\lambda_\uparrow + M\lambda_\downarrow) \|\psi\|_2^2.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix any $\mu > N\lambda_\uparrow + M\lambda_\downarrow$ and set $U := 2\bigl(\widetilde{I}_{a,\uparrow}(\lambda_\uparrow)\,\widetilde{I}_{a,\downarrow}(\lambda_\downarrow)\bigr)^{-1/2}$. By Proposition~\ref{prop:lattice-NM}, $\widetilde{H}_{\mathrm{hop},a} + \mu \ge U T_a^\dagger T_a$. Introducing the Birman--Schwinger operator $\widetilde{K}_\mu := \sqrt{U}\, T_a (\widetilde{H}_{\mathrm{hop},a} + \mu)^{-1/2}$ yields $\widetilde{K}_\mu^\dagger \widetilde{K}_\mu \le 1$, hence $\widetilde{K}_\mu \widetilde{K}_\mu^\dagger \le 1$ and $T_a(\widetilde{H}_{\mathrm{hop},a} + \mu)^{-1} T_a^\dagger \le 1/U = \frac{1}{2}\sqrt{\widetilde{I}_{a,\uparrow}(\lambda_\uparrow)\,\widetilde{I}_{a,\downarrow}(\lambda_\downarrow)}$. By the AM--GM inequality (as in~\cite[Eq.~(3.5) and Section~4]{Goto26}),
+\[
+ \widetilde{T}_\mu^a \ge \frac{1}{2}\left(\frac{I_a(c_d) - \widetilde{I}_{a,\uparrow}(\lambda_\uparrow)}{2a^d} + \frac{I_a(c_d) - \widetilde{I}_{a,\downarrow}(\lambda_\downarrow)}{2a^d}\right),
+\]
+where $c_3 = 0$ and $c_2 = B/2$. By~\eqref{eq:Etilde-tail}, for all $p \in B_a$ with $|p| \ge R_\sigma$ we have
+\[
+ \left|\frac{1}{E_a(p) + c_d} - \frac{1}{\widetilde{E}_{a,\sigma}(p) + \lambda_\sigma}\right| = \frac{|\lambda_\sigma - h_\sigma(p) - c_d|}{(E_a(p) + c_d)(\widetilde{E}_{a,\sigma}(p) + \lambda_\sigma)} \le \frac{\pi^4 (\lambda_\sigma + \eta_\sigma + c_d)}{12 |p|^4},
+\]
+which belongs to $L^1(\{|p| \ge R_\sigma\})$ uniformly in $a > 0$ for both $d = 2$ and $d = 3$. On $|p| < R_\sigma$, the integrand is bounded in magnitude by $\frac{\pi^2}{4|p|^2} + \frac{1}{\lambda_\sigma} \in L^1(\{|p| < R_\sigma\})$ for $d = 3$ and by $\frac{2}{B} + \frac{1}{\lambda_\sigma}$ for $d = 2$. Hence by dominated convergence,
+\[
+ \lim_{a \searrow 0} \frac{I_a(c_d) - \widetilde{I}_{a,\sigma}(\lambda_\sigma)}{2a^d} = J_{d,\sigma}(\lambda_\sigma).
+\]
+For $\xi \in \mathcal{S}$ and all sufficiently small $a$ we have $\|\xi^a\|_{\ell^2(\Gamma_a)} = \|\xi\|_2$, since the Fourier transforms $\hat\xi_{ij}$ have compact support. Combining this with Proposition~\ref{prop:cont-limit} gives, for every $\xi \in \mathcal{S}$,
+\[
+ \widetilde{T}_\mu[\xi] \ge \frac{1}{2}\bigl(J_{d,\uparrow}(\lambda_\uparrow) + J_{d,\downarrow}(\lambda_\downarrow)\bigr)\|\xi\|_2^2 \ge \frac{\alpha}{8\pi} \|\xi\|_2^2.
+\]
+Since $\mathcal{S}$ is dense in $\mathcal{D}_d^{\mathrm{sym}}$ (by standard approximation by smooth compactly supported functions in the weighted $L^2$ norm followed by spectator antisymmetrization and sign reconstruction) and $\widetilde{T}_\mu$ is continuous on $\mathcal{D}_d^{\mathrm{sym}}$, the inequality $\widetilde{T}_\mu[\xi] \ge \frac{\alpha}{8\pi}\|\xi\|_2^2$ extends to all $\xi \in \mathcal{D}_d^{\mathrm{sym}}$. (Continuity of $\widetilde{T}_\mu - T_\mu$ was proved in Lemma~\ref{lem:domain}, continuity of $T_\mu^{\mathrm{diag}}$ is immediate from~\cite[Eqs.~(1.5), (1.7)]{Goto26}, and continuity of $T_\mu^{\mathrm{off}}$ on $\mathcal{D}_d^{\mathrm{sym}}$---cited via~\cite{FT12,GH22} in~\cite[Sections~3--4]{Goto26}---also follows directly from a weighted Schur test: for any two distinct pairs $(i,j) \ne (l,m)$, choosing unit-Jacobian coordinates so that $\hat\xi_{ij}$ depends on $(z, x)$ and $\hat\xi_{lm}$ on $(z, y)$ with $x, y \in \mathbb{R}^d$---specifically $x = k_m, y = k_j$ with $Q = p_i + k_j + k_m$ when $i = l$ (symmetrically $x = p_l, y = p_i$ with $Q = p_i + p_l + k_j$ when $j = m$), or $x = p_l - P_{lm}/2, y = p_i - P_{ij}/2$ when $i \ne l, j \ne m$---gives $G_\mu \le 6(\rho^2 + |x|^2 + |y|^2)^{-1}$ with $\rho^2 := \mu + |Q|^2 + S_{\mathrm{rest}}$ in the shared-index cases and $\rho^2 := \mu + \frac{1}{2}|P_{ij}|^2 + \frac{1}{2}|P_{lm}|^2 + S_{\mathrm{rest}}$ in the disjoint case (where $S_{\mathrm{rest}}$ sums the squared remaining spectator momenta), so that $\rho^2 + |x|^2 \asymp L_\mu(P_{ij}, \hat{p}_i, \hat{k}_j)^2$ and $\rho^2 + |y|^2 \asymp L_\mu(P_{lm}, \hat{p}_l, \hat{k}_m)^2$. Testing against $w(x) := (\rho^2 + |x|^2)^{-(d-1)/2}$ yields $\int_{\mathbb{R}^d} (\rho^2 + |x|^2 + |y|^2)^{-1} w(y)\, dy \le C_d (\rho^2 + |x|^2)^{-1/2} = C_d (\rho^2 + |x|^2)^{(d-2)/2} w(x)$, bounding $|T_\mu^{\mathrm{off}}[\xi]|$ by $C_{\mu,N,M}\|\xi\|_{\oplus H^{1/2}}^2$ for $d = 3$ and $C_{\mu,N,M}\|\xi\|_{\oplus L^2}^2$ for $d = 2$.) Substituting into~\eqref{eq:F-shifted} gives
+\[
+ F_\alpha[\psi] - \langle \psi, H_1 \psi \rangle \ge -\mu \|\psi\|_2^2
+\]
+for every $\mu > N\lambda_\uparrow + M\lambda_\downarrow$. Letting $\mu \searrow N\lambda_\uparrow + M\lambda_\downarrow$ yields~\eqref{eq:master-bound}.
+\end{proof}
+
+\section{Explicit Fermi-pressure bounds in three and two dimensions}\label{sec:bounds}
+
+We now combine the continuum master bound of Theorem~\ref{thm:master} with the exact Berezin--Li--Yau trace inequality for bounded momentum cutoffs to prove Theorems~\ref{thm:bertsch}--\ref{thm:2d} and Corollary~\ref{cor:bertsch-td}. Throughout this section we write $N_\uparrow := N$ and $N_\downarrow := M$, and recall the Fermi momenta $k_{F,\sigma}$ and free Thomas--Fermi kinetic energy $E_{\mathrm{free}}^{\mathrm{TF}}(N, M; \Lambda) = \sum_{\sigma \in \{\uparrow, \downarrow\}} E_{\mathrm{free}}^{\mathrm{TF}}(N_\sigma; \Lambda)$ from~\eqref{eq:ETF-3d}--\eqref{eq:ETF-2d}.
+
+\subsection{Exact Berezin--Li--Yau bound for bounded momentum splittings}
+
+\begin{lemma}[Exact Berezin--Li--Yau bound on $D(F_\alpha)$]\label{lem:bly}
+Let $d \in \{2, 3\}$, let $\Lambda \subset \mathbb{R}^d$ be a nonempty bounded open set, and let $N, M \ge 1$. Suppose $h_\uparrow, h_\downarrow : \mathbb{R}^d \to [0, \infty)$ satisfy~\eqref{eq:h-admissible} with $\eta_\sigma := \|h_\sigma\|_\infty < \infty$ and $\eta_\sigma - h_\sigma \in L^1(\mathbb{R}^d)$. Then for every normalized $\psi \in \mathcal{H} = L^2_{\mathrm{as}}(\mathbb{R}^{dN}) \otimes L^2_{\mathrm{as}}(\mathbb{R}^{dM})$ vanishing almost everywhere outside $\Lambda^{N+M}$,
+\begin{equation}\label{eq:bly-general}
+ \langle \psi, H_1 \psi \rangle \ge N \eta_\uparrow + M \eta_\downarrow - |\Lambda| \sum_{\sigma \in \{\uparrow, \downarrow\}} \int_{\mathbb{R}^d} \frac{dp}{(2\pi)^d} \bigl(\eta_\sigma - h_\sigma(p)\bigr).
+\end{equation}
+In particular, for the threshold cutoff $h_\sigma(p) = \min(|p|^2, \kappa_\sigma^2)$ with $\kappa_\sigma \ge 0$, we have $\eta_\sigma = \kappa_\sigma^2$ and
+\begin{equation}\label{eq:bly-cutoff}
+ \langle \psi, H_1 \psi \rangle \ge N \kappa_\uparrow^2 + M \kappa_\downarrow^2 - |\Lambda| \bigl(I_d(\kappa_\uparrow) + I_d(\kappa_\downarrow)\bigr),
+\end{equation}
+where $I_3(\kappa) := \dfrac{\kappa^5}{15\pi^2}$ and $I_2(\kappa) := \dfrac{\kappa^4}{8\pi}$.
+\end{lemma}
+
+\begin{proof}
+Let $\gamma_\uparrow, \gamma_\downarrow$ be the one-particle reduced density matrices of $\psi$ on $L^2(\mathbb{R}^d)$, defined by
+\[
+ \gamma_\uparrow(x, x') := N \int_{\mathbb{R}^{d(N+M-1)}} \psi(x, \hat{x}_1, y_M)\, \overline{\psi(x', \hat{x}_1, y_M)}\, d\hat{x}_1\, dy_M
+\]
+and analogously for $\gamma_\downarrow$. Because $\psi$ is antisymmetric in the $N$ up-spin and $M$ down-spin variables, normalized, and vanishes a.e.\ outside $\Lambda^{N+M}$, the Pauli exclusion principle~\cite[Section~3.1]{LiebSeiringer10} yields the operator inequalities
+\[
+ 0 \le \gamma_\sigma \le P_\Lambda, \qquad \operatorname{Tr}\gamma_\sigma = N_\sigma \qquad (\sigma \in \{\uparrow, \downarrow\}),
+\]
+where $P_\Lambda$ denotes multiplication by $\mathbf{1}_\Lambda$ on $L^2(\mathbb{R}^d)$. Writing $h_\sigma(-\mathrm{i}\nabla) = \eta_\sigma - g_\sigma(-\mathrm{i}\nabla)$ with $g_\sigma(p) := \eta_\sigma - h_\sigma(p) \ge 0$, we obtain
+\begin{align*}
+ \langle \psi, H_1 \psi \rangle
+ &= \sum_{\sigma \in \{\uparrow, \downarrow\}} \bigl(N_\sigma \eta_\sigma - \operatorname{Tr}(\gamma_\sigma g_\sigma(-\mathrm{i}\nabla))\bigr) \\
+ &\ge \sum_{\sigma \in \{\uparrow, \downarrow\}} \bigl(N_\sigma \eta_\sigma - \operatorname{Tr}(P_\Lambda g_\sigma(-\mathrm{i}\nabla) P_\Lambda)\bigr).
+\end{align*}
+Since $g_\sigma \in L^1(\mathbb{R}^d)$ is nonnegative, the operator $K_\sigma := P_\Lambda g_\sigma^{1/2}(-\mathrm{i}\nabla)$ is Hilbert--Schmidt on $L^2(\mathbb{R}^d)$, and Plancherel's theorem yields the exact trace (cf.~\cite{Berezin72,LiYau83})
+\[
+ \operatorname{Tr}\bigl(P_\Lambda g_\sigma(-\mathrm{i}\nabla) P_\Lambda\bigr) = \|K_\sigma\|_{\mathrm{HS}}^2 = \int_\Lambda dx \int_{\mathbb{R}^d} \frac{dp}{(2\pi)^d} g_\sigma(p) = |\Lambda| \int_{\mathbb{R}^d} \frac{dp}{(2\pi)^d} \bigl(\eta_\sigma - h_\sigma(p)\bigr).
+\]
+This proves~\eqref{eq:bly-general}. For $h_\sigma(p) = \min(|p|^2, \kappa_\sigma^2)$, we have $\eta_\sigma - h_\sigma(p) = (\kappa_\sigma^2 - |p|^2)_+$, and elementary radial integration gives
+\[
+ \int_{\mathbb{R}^3} \frac{dp}{(2\pi)^3} (\kappa^2 - |p|^2)_+ = \frac{4\pi}{(2\pi)^3} \int_0^\kappa (\kappa^2 - r^2) r^2\, dr = \frac{\kappa^5}{15\pi^2},
+\]
+\[
+ \int_{\mathbb{R}^2} \frac{dp}{(2\pi)^2} (\kappa^2 - |p|^2)_+ = \frac{2\pi}{(2\pi)^2} \int_0^\kappa (\kappa^2 - r^2) r\, dr = \frac{\kappa^4}{8\pi},
+\]
+establishing~\eqref{eq:bly-cutoff}.
+\end{proof}
+
+Crucially, Lemma~\ref{lem:bly} requires only $\psi \in L^2(\Lambda^{N+M})$ (zero-extended to $\mathbb{R}^{d(N+M)}$), with no $H^1$ regularity or boundary-layer loss. Combining Theorem~\ref{thm:master} with Lemma~\ref{lem:bly} immediately gives: for every nonempty bounded open $\Lambda \subset \mathbb{R}^d$, every $N, M \ge 1$, every $\alpha \in \mathbb{R}$, and any choice of $\kappa_\uparrow, \kappa_\downarrow \ge 0$ and $\lambda_\uparrow, \lambda_\downarrow > 0$ obeying $\frac{1}{2}(J_{d,\uparrow}(\lambda_\uparrow) + J_{d,\downarrow}(\lambda_\downarrow)) \ge \frac{\alpha}{8\pi}$,
+\begin{equation}\label{eq:master-bly}
+ E_\Lambda^D(N, M; \alpha) \ge N(\kappa_\uparrow^2 - \lambda_\uparrow) + M(\kappa_\downarrow^2 - \lambda_\downarrow) - |\Lambda|\bigl(I_d(\kappa_\uparrow) + I_d(\kappa_\downarrow)\bigr).
+\end{equation}
+
+\subsection{Evaluation of \texorpdfstring{$J_3$}{J3} and proofs of Theorems~\ref{thm:bertsch}, \ref{thm:polarized} and Corollary~\ref{cor:bertsch-td}}
+
+\begin{lemma}[Evaluation of $J_3(\kappa, \lambda)$ and elementary bounds on $t_*$]\label{lem:J3-eval}
+For $h(p) = \min(|p|^2, \kappa^2)$ with $\kappa \ge 0$ and $\lambda > 0$, set
+\[
+ J_3(\kappa, \lambda) := \frac{1}{2} \int_{\mathbb{R}^3} \frac{dp}{(2\pi)^3} \left(\frac{1}{|p|^2} - \frac{1}{(|p|^2 - \kappa^2)_+ + \lambda}\right).
+\]
+\begin{enumerate}
+ \item[(i)] If $0 < \lambda < \kappa^2$ and $t := \sqrt{1 - \lambda/\kappa^2} \in (0, 1)$, then
+ \begin{equation}\label{eq:J3-exact}
+  J_3(\kappa, \lambda) = \frac{\kappa}{4\pi^2}\bigl(1 - \Phi(t)\bigr),
+ \end{equation}
+ where $\Phi(t) = \frac{1}{3(1 - t^2)} + \frac{t}{2}\ln\frac{1 + t}{1 - t}$ is defined in~\eqref{eq:Phi-def}. If $\lambda > \kappa^2$ and $b := \sqrt{\lambda - \kappa^2} > 0$, then
+ \begin{equation}\label{eq:J3-large}
+  J_3(\kappa, \lambda) = \frac{1}{4\pi^2}\left[\kappa - \frac{\kappa^3}{3\lambda} + b\left(\frac{\pi}{2} - \arctan\frac{\kappa}{b}\right)\right],
+ \end{equation}
+ with $J_3(\kappa, \kappa^2) = \frac{\kappa}{6\pi^2}$ and $J_3(0, \lambda) = \frac{\sqrt{\lambda}}{8\pi}$.
+ \item[(ii)] For any $\kappa \ge 0$, $\lambda_0 > 0$, and $\mu \ge 0$,
+ \begin{equation}\label{eq:J3-shift}
+  J_3(\kappa, \lambda_0 + \mu) \ge J_3(\kappa, \lambda_0) + \frac{\sqrt{\lambda_0 + \mu} - \sqrt{\lambda_0}}{8\pi}.
+ \end{equation}
+ \item[(iii)] The unique root $t_* \in (0, 1)$ of $\Phi(t_*) = 1$ satisfies
+ \begin{equation}\label{eq:tstar-bracket}
+  \frac{31}{50} < t_* < \frac{5}{8}, \qquad t_*^{10/3} > \frac{1}{5}.
+ \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) In spherical coordinates $dp/(2\pi)^3 = (2\pi^2)^{-1} r^2\, dr$, when $0 < \lambda < \kappa^2$ we have $\lambda = (1 - t^2)\kappa^2$ and $r^2 - \kappa^2 + \lambda = r^2 - t^2\kappa^2$ for $r \ge \kappa$, so
+\begin{align*}
+ J_3(\kappa, \lambda)
+ &= \frac{1}{4\pi^2} \left[\int_0^\kappa \left(1 - \frac{r^2}{\lambda}\right) dr + \int_\kappa^\infty \left(1 - \frac{r^2}{r^2 - t^2\kappa^2}\right) dr\right] \\
+ &= \frac{1}{4\pi^2} \left[\kappa - \frac{\kappa^3}{3\lambda} - \int_\kappa^\infty \frac{t^2\kappa^2}{r^2 - t^2\kappa^2}\, dr\right]
+ = \frac{\kappa}{4\pi^2} \left[1 - \frac{1}{3(1 - t^2)} - \frac{t}{2}\ln\frac{1 + t}{1 - t}\right].
+\end{align*}
+When $\lambda > \kappa^2$ with $b = \sqrt{\lambda - \kappa^2}$, the second integral becomes $\int_\kappa^\infty \frac{b^2}{r^2 + b^2}\, dr = b(\frac{\pi}{2} - \arctan\frac{\kappa}{b})$, yielding~\eqref{eq:J3-large}; sending $\lambda \to \kappa^2$ or $\kappa \to 0$ gives the boundary values.
+
+(ii) The case $\mu = 0$ is trivial. For $\mu > 0$, setting $A(p) := (|p|^2 - \kappa^2)_+ + \lambda_0$, we have $0 < A(p) \le |p|^2 + \lambda_0$ for all $p \in \mathbb{R}^3$, whence
+\begin{align*}
+ J_3(\kappa, \lambda_0 + \mu) - J_3(\kappa, \lambda_0)
+ &= \frac{1}{2}\int_{\mathbb{R}^3} \frac{dp}{(2\pi)^3} \frac{\mu}{A(p)\bigl(A(p) + \mu\bigr)} \\
+ &\ge \frac{1}{2}\int_{\mathbb{R}^3} \frac{dp}{(2\pi)^3} \frac{\mu}{(|p|^2 + \lambda_0)(|p|^2 + \lambda_0 + \mu)} \\
+ &= J_3(0, \lambda_0 + \mu) - J_3(0, \lambda_0) = \frac{\sqrt{\lambda_0 + \mu} - \sqrt{\lambda_0}}{8\pi}.
+\end{align*}
+
+(iii) Differentiating~\eqref{eq:Phi-def} gives
+\begin{equation}\label{eq:Phi-deriv}
+ \Phi'(t) = \frac{2t}{3(1 - t^2)^2} + \frac{1}{2}\ln\frac{1 + t}{1 - t} + \frac{t}{1 - t^2} > 0 \qquad \text{for all } t \in (0, 1),
+\end{equation}
+so $\Phi$ is strictly increasing on $[0, 1)$. For $x = 31/50$ we have $x^2 = 961/2500$ and $1 - x^2 = 1539/2500$. Using $\frac{1}{2}\ln\frac{1+x}{1-x} = \sum_{k=0}^\infty \frac{x^{2k+1}}{2k+1} < x + \frac{x^3}{3} + \frac{x^5}{5(1 - x^2)}$, we obtain
+\[
+ \Phi\!\left(\frac{31}{50}\right) < \frac{2500}{4617} + \frac{961}{2500} + \frac{923{,}521}{18{,}750{,}000} + \frac{887{,}503{,}681}{48{,}093{,}750{,}000} = \frac{71{,}677{,}858{,}819}{72{,}140{,}625{,}000} < 1
+\]
+(the four terms are bounded above by $0.5415$, $0.3844$, $0.0493$, and $0.0185$, summing to $0.9937 < 1$). Hence $t_* > 31/50$. Similarly, at $x = 5/8$ we have $1 - x^2 = 39/64$ and $\frac{1}{2}\ln\frac{1+x}{1-x} > x + \frac{x^3}{3} + \frac{x^5}{5}$, so
+\[
+ \Phi\!\left(\frac{5}{8}\right) > \frac{64}{117} + \frac{25}{64} + \frac{625}{12{,}288} + \frac{15{,}625}{1{,}310{,}720} > 0.5470 + 0.3906 + 0.0508 + 0.0119 = 1.0003 > 1,
+\]
+giving $t_* < 5/8$. Finally, the exact integer inequality
+\[
+ 31^{10} \cdot 125 = 102{,}453{,}535{,}872{,}600{,}125 > 97{,}656{,}250{,}000{,}000{,}000 = 50^{10}
+\]
+implies $(31/50)^{10} > 1/125 = (1/5)^3$, and taking cube roots gives $t_*^{10/3} > (31/50)^{10/3} > 1/5$.
+\end{proof}
+
+\begin{remark}
+Numerically, $t_* = 0.6231747097\ldots$ and $t_*^{10/3} = 0.2067121799\ldots$.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bertsch} and Corollary~\ref{cor:bertsch-td}]
+For each species $\sigma \in \{\uparrow, \downarrow\}$, choose
+\[
+ \kappa_\sigma := t_*^{2/3} k_{F,\sigma}, \qquad \lambda_\sigma := (1 - t_*^2) \kappa_\sigma^2 > 0.
+\]
+By Lemma~\ref{lem:J3-eval}(i) and $\Phi(t_*) = 1$, we have $J_{3,\sigma}(\lambda_\sigma) = J_3(\kappa_\sigma, \lambda_\sigma) = 0$ for both $\sigma \in \{\uparrow, \downarrow\}$, so~\eqref{eq:master-cond} holds with equality at $\alpha = 0$. Substituting into~\eqref{eq:master-bly} and using $|\Lambda| = 6\pi^2 N_\sigma / k_{F,\sigma}^3$ from~\eqref{eq:ETF-3d}, each species contributes
+\begin{align*}
+ N_\sigma(\kappa_\sigma^2 - \lambda_\sigma) - |\Lambda|\frac{\kappa_\sigma^5}{15\pi^2}
+ &= N_\sigma t_*^2 \kappa_\sigma^2 - N_\sigma \frac{2}{5} \frac{\kappa_\sigma^5}{k_{F,\sigma}^3} \\
+ &= N_\sigma k_{F,\sigma}^2 \left(t_*^{10/3} - \frac{2}{5} t_*^{10/3}\right)
+ = \frac{3}{5} t_*^{10/3} N_\sigma k_{F,\sigma}^2 = t_*^{10/3} E_{\mathrm{free}}^{\mathrm{TF}}(N_\sigma; \Lambda).
+\end{align*}
+Summing over $\sigma \in \{\uparrow, \downarrow\}$ and invoking~\eqref{eq:tstar-bracket} yields~\eqref{eq:bertsch-bound}. Dividing by $|\Lambda|$ and passing to the thermodynamic limit along cubes $\Lambda = (0, L)^3$ (which exists by~\cite[Theorem~1.4]{Goto26}) proves Corollary~\ref{cor:bertsch-td}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:polarized}]
+Set $r := M/N \in (0, 1]$ and observe that $E_{\mathrm{free}}^{\mathrm{TF}}(N, M; \Lambda) = (1 + r^{5/3}) E_{\mathrm{free}}^{\mathrm{TF}}(N; \Lambda)$.
+
+\emph{Case 1: $r \in (1/10, 1]$.} The function $r \mapsto r^{2/3} \ln(2 + 1/r)$ has derivative $r^{-1/3}\bigl(\frac{2}{3}\ln(2 + 1/r) - \frac{1}{2r + 1}\bigr)$. Substituting $x := 1/r \ge 1$, the function $g(x) := \frac{2}{3}\ln(2 + x) - \frac{x}{x + 2}$ satisfies $g'(x) = \frac{2(x - 1)}{3(x + 2)^2} \ge 0$ for all $x \ge 1$, hence $g(x) \ge g(1) = \frac{2}{3}\ln 3 - \frac{1}{3} > 0$. Thus $1 - \frac{5}{(9\pi^2)^{1/3}} r^{1/3} - r^{2/3} \ln(2 + 1/r)$ is strictly decreasing on $(0, 1]$. At $r = 1/10$, its value is
+\[
+ 1 - \frac{5}{(90\pi^2)^{1/3}} - 10^{-2/3}\ln 12 < 1 - 0.5201 - 0.5353 = -0.0554 < 0.
+\]
+Since $E_\Lambda^D(N, M; 0) \ge 0$ by Theorem~\ref{thm:bertsch},~\eqref{eq:polarized-bound} holds trivially for all $r \in (1/10, 1]$.
+
+\emph{Case 2: $r \in (0, 1/10]$.} Set $c_0 := \bigl(\frac{8}{9\pi^2}\bigr)^{1/3} \in (0.448, 0.449)$ and $\varepsilon := c_0 r^{1/3} \in (0, 0.21)$. Choose $\kappa_\uparrow := k_{F,\uparrow}$, $\lambda_\uparrow := \varepsilon k_{F,\uparrow}^2$, and $\kappa_\downarrow := 0$. Writing $t := \sqrt{1 - \varepsilon} \in (0, 1)$, we have $\frac{1 + t}{1 - t} = \frac{(1 + t)^2}{\varepsilon} < \frac{4}{\varepsilon}$, and since $4/\varepsilon > 19 > e^2$ we have $L(r) := \frac{1}{2}\ln\frac{4}{\varepsilon} - 1 > 0$. By Lemma~\ref{lem:J3-eval}(i),
+\[
+ -J_{3,\uparrow}(\lambda_\uparrow) = \frac{k_{F,\uparrow}}{4\pi^2}\bigl(\Phi(t) - 1\bigr) < \frac{k_{F,\uparrow}}{4\pi^2}\left(\frac{1}{3\varepsilon} + L(r)\right).
+\]
+Choosing $\sqrt{\lambda_\downarrow} := \frac{2 k_{F,\uparrow}}{\pi}\bigl(\frac{1}{3\varepsilon} + L(r)\bigr)$ gives $J_{3,\downarrow}(\lambda_\downarrow) = \frac{\sqrt{\lambda_\downarrow}}{8\pi} \ge -J_{3,\uparrow}(\lambda_\uparrow)$, so~\eqref{eq:master-cond} holds at $\alpha = 0$. Substituting into~\eqref{eq:master-bly} and using $|\Lambda| k_{F,\uparrow}^5 / (15\pi^2) = \frac{2}{5} N k_{F,\uparrow}^2$ yields
+\begin{align*}
+ E_\Lambda^D(N, M; 0)
+ &\ge \frac{3}{5} N k_{F,\uparrow}^2 - N \varepsilon k_{F,\uparrow}^2 - M \frac{4 k_{F,\uparrow}^2}{\pi^2}\left(\frac{1}{3\varepsilon} + L(r)\right)^2 \\
+ &= E_{\mathrm{free}}^{\mathrm{TF}}(N; \Lambda)\left[1 - \frac{5}{3}\varepsilon - \frac{20}{3\pi^2} r\left(\frac{1}{9\varepsilon^2} + \frac{2 L(r)}{3\varepsilon} + L(r)^2\right)\right].
+\end{align*}
+By definition of $\varepsilon = c_0 r^{1/3}$, the leading terms combine as
+\[
+ \frac{5}{3}\varepsilon + \frac{20}{27\pi^2}\frac{r}{\varepsilon^2} = \frac{5}{3}\varepsilon + \frac{5}{6}\varepsilon = \frac{5}{2} c_0 r^{1/3} = \frac{5}{(9\pi^2)^{1/3}} r^{1/3}.
+\]
+Using $\frac{1 - B}{1 + r^{5/3}} \ge 1 - B - r^{5/3}$ (valid for all $B, r \ge 0$), we obtain
+\[
+ \frac{E_\Lambda^D(N, M; 0)}{E_{\mathrm{free}}^{\mathrm{TF}}(N, M; \Lambda)} \ge 1 - \frac{5}{(9\pi^2)^{1/3}} r^{1/3} - R(r),
+\]
+where
+\[
+ R(r) := \frac{40}{9\pi^2 c_0} r^{2/3} L(r) + \frac{20}{3\pi^2} r L(r)^2 + r^{5/3}.
+\]
+It remains to verify $R(r) \le r^{2/3} \ln(2 + 1/r)$ for all $r \in (0, 1/10]$. Since $\frac{1}{2}\ln(4/c_0) - 1 < 0.095$ and $\ln(2 + 1/r) \ge \ln 12 > 2.48$, we have
+\[
+ L(r) = \frac{1}{6}\ln\frac{1}{r} + \frac{1}{2}\ln\frac{4}{c_0} - 1 < \left(\frac{1}{6} + \frac{0.095}{2.48}\right)\ln\!\left(2 + \frac{1}{r}\right) < \frac{1}{4}\ln\!\left(2 + \frac{1}{r}\right).
+\]
+Moreover, since $2 + 1/r \le 3/r$ for $r \in (0, 1]$ and $\max_{r > 0} r^{1/3}\ln(3/r) = 3^{1/3} \cdot 3/e < 1.60$, we have $r^{1/3} L(r) < \frac{1}{4} r^{1/3}\ln(3/r) < 0.40$ for all $r \in (0, 1/10]$. Hence
+\[
+ \frac{R(r)}{r^{2/3}\ln(2 + 1/r)} < \frac{40}{9\pi^2 (0.448)}\cdot \frac{1}{4} + \frac{20}{3\pi^2}(0.40)\cdot \frac{1}{4} + \frac{0.1}{2.48} < 0.252 + 0.068 + 0.041 = 0.361 < 1.
+\]
+Thus~\eqref{eq:polarized-bound} holds for all $1 \le M \le N$, uniformly over all nonempty bounded open sets $\Lambda \subset \mathbb{R}^3$.
+
+Finally, to prove that the limiting ratio equals $1$ for each fixed nonempty bounded open set $\Lambda \subset \mathbb{R}^3$ as $M/N \to 0$ (which forces $N \ge N/M \to \infty$ since $M \ge 1$), test $F_0$ against the zero-charge product $\psi = \Psi_N^{\mathrm{free}} \otimes \Psi_M^{\mathrm{free}} \in H_0^1(\Lambda^{N+M}) \cap \mathcal{H} \subset D(F_\Lambda^D)$ (extended by zero outside $\Lambda^{N+M}$) of the free Dirichlet ground states on $\Lambda$. Since $\xi = 0$, this gives $E_\Lambda^D(N, M; 0) \le E_\Lambda^{\mathrm{free}, D}(N) + E_\Lambda^{\mathrm{free}, D}(M)$. By Weyl's asymptotic law for the Dirichlet Laplacian on $\Lambda$, $E_\Lambda^{\mathrm{free}, D}(N) / E_{\mathrm{free}}^{\mathrm{TF}}(N; \Lambda) \to 1$ as $N \to \infty$; meanwhile, restricting $M$ fermions to any fixed interior cube $Q \subset \Lambda$ gives $E_\Lambda^{\mathrm{free}, D}(M) \le C_Q M^{5/3}$, whence $E_\Lambda^{\mathrm{free}, D}(M) / E_{\mathrm{free}}^{\mathrm{TF}}(N; \Lambda) = O_\Lambda((M/N)^{5/3}) \to 0$. Combining this upper bound with~\eqref{eq:polarized-bound} gives $\lim_{M/N \to 0} E_\Lambda^D(N, M; 0) / E_{\mathrm{free}}^{\mathrm{TF}}(N, M; \Lambda) = 1$ for fixed $\Lambda$. (Note that uniform convergence to $1$ over varying domains fails: on unit-volume thin slabs $\Lambda_\ell = (0, \ell) \times (0, \ell^{-1/2})^2$ with $M = 1$ and $\ell N^{1/3} \to 0$---for instance $\ell = 1/N$---taking $h_\uparrow = h_\downarrow = \min(|p|^2, \kappa^2)$ with $\kappa = \pi t_*^2/(2\ell)$ and $\lambda = (1 - t_*^2)\kappa^2$ in Theorem~\ref{thm:master} and bounding $\Pr(|p_1| \le \kappa) \le \ell\kappa/\pi$ by one-dimensional Fourier Cauchy--Schwarz gives $E_{\Lambda_\ell}^D(N, 1; 0) \ge \frac{\pi^2 t_*^6}{8\ell^2}(N + 1)$, so the ratio to $E_{\mathrm{free}}^{\mathrm{TF}} \asymp N^{5/3}$ diverges as $(\ell N^{1/3})^{-2} \to \infty$.) In the thermodynamic limit, combining~\eqref{eq:polarized-bound} with the free upper bound $E_0(\rho_\uparrow, \rho_\downarrow) \le c_{\mathrm{TF}}(\rho_\uparrow^{5/3} + \rho_\downarrow^{5/3})$, $c_{\mathrm{TF}} := \frac{3}{5}(6\pi^2)^{2/3}$, of~\cite[Theorem~1.4]{Goto26} immediately yields $\lim_{\rho_\downarrow/\rho_\uparrow \to 0} E_0(\rho_\uparrow, \rho_\downarrow) / [c_{\mathrm{TF}}(\rho_\uparrow^{5/3} + \rho_\downarrow^{5/3})] = 1$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:crossover} (3D BCS--BEC crossover)}
+
+\begin{proof}[Proof of Theorem~\ref{thm:crossover}]
+(i) The master parametric bound is an immediate consequence of~\eqref{eq:master-bly} and Lemma~\ref{lem:J3-eval}(i).
+
+(ii) Let $\alpha < 0$ ($a_s = \alpha^{-1} < 0$), and assume $0 < k_{F,\sigma}|a_s| \le 1/4$ for both $\sigma \in \{\uparrow, \downarrow\}$ (this includes the balanced limit $N = M$, $k_F |a_s| \to 0^+$). Set $\delta_\sigma := \frac{2}{3\pi} k_{F,\sigma}|a_s| \le \frac{1}{6\pi} < 0.0531$. Since $x \mapsto x \ln(4/x)$ increases strictly on $(0, 4/e)$, we have
+\[
+ u_\sigma := \frac{3}{2}\delta_\sigma \ln\frac{4}{\delta_\sigma} \le \frac{3}{2}(0.0531)\ln\frac{4}{0.0531} < 0.35 < \frac{1}{2}.
+\]
+Define $\varepsilon_\sigma := \delta_\sigma / (1 - u_\sigma) \in (\delta_\sigma, 2\delta_\sigma) \subset (0, 1/2)$, and take $\kappa_\sigma := k_{F,\sigma}$, $\lambda_\sigma := \varepsilon_\sigma k_{F,\sigma}^2$. Because $\varepsilon_\sigma > \delta_\sigma$, we have $\ln(4/\varepsilon_\sigma) < \ln(4/\delta_\sigma)$ and hence
+\[
+ \Phi(\sqrt{1 - \varepsilon_\sigma}) - 1 < \frac{1}{3\varepsilon_\sigma} + \frac{1}{2}\ln\frac{4}{\varepsilon_\sigma} - 1 < \frac{1 - u_\sigma}{3\delta_\sigma} + \frac{1}{2}\ln\frac{4}{\delta_\sigma} = \frac{1}{3\delta_\sigma} = \frac{\pi}{2 k_{F,\sigma}|a_s|}.
+\]
+By Lemma~\ref{lem:J3-eval}(i), this yields $J_3(\kappa_\sigma, \lambda_\sigma) > -\frac{1}{8\pi|a_s|} = \frac{\alpha}{8\pi}$ for both species, so~\eqref{eq:3d-cross-cond} holds. Since $(1 - u)^{-1} \le 1 + 2u$ for $u \in (0, 1/2)$, we have $\varepsilon_\sigma \le \delta_\sigma + 3\delta_\sigma^2 \ln(4/\delta_\sigma)$. Substituting into part~(i) gives
+\begin{align}
+ E_\Lambda^D(N, M; \alpha)
+ &\ge \sum_{\sigma \in \{\uparrow, \downarrow\}} \left(1 - \frac{5}{3}\varepsilon_\sigma\right) E_{\mathrm{free}}^{\mathrm{TF}}(N_\sigma; \Lambda) \nonumber \\
+ &\ge \sum_{\sigma \in \{\uparrow, \downarrow\}} \left[1 - \frac{10}{9\pi} k_{F,\sigma}|a_s| - \frac{20}{9\pi^2}(k_{F,\sigma}|a_s|)^2 \ln\frac{6\pi}{k_{F,\sigma}|a_s|}\right] E_{\mathrm{free}}^{\mathrm{TF}}(N_\sigma; \Lambda),\label{eq:bcs-explicit}
+\end{align}
+which proves part~(ii) with an explicit non-asymptotic remainder.
+
+(iii) For $\alpha > 0$ and any $t \in (0, t_*)$ (so $1 - \Phi(t) > 0$), choose
+\[
+ \kappa_\uparrow = \kappa_\downarrow = \kappa := \frac{\pi \alpha}{2\bigl(1 - \Phi(t)\bigr)}, \qquad \lambda_\uparrow = \lambda_\downarrow = \lambda := (1 - t^2)\kappa^2.
+\]
+By Lemma~\ref{lem:J3-eval}(i), $J_3(\kappa, \lambda) = \frac{\kappa}{4\pi^2}(1 - \Phi(t)) = \frac{\alpha}{8\pi}$. Part~(i) then yields
+\[
+ E_\Lambda^D(N, M; \alpha) \ge \sum_{\sigma \in \{\uparrow, \downarrow\}} N_\sigma \kappa^2 \left(t^2 - \frac{2}{5}\frac{\kappa^3}{k_{F,\sigma}^3}\right).
+\]
+Each summand is strictly positive whenever $\kappa < (5/2)^{1/3} t^{2/3} k_{F,\sigma}$, i.e., $\alpha / k_{F,\sigma} < \frac{2}{\pi}(5/2)^{1/3} t^{2/3}(1 - \Phi(t))$. Setting
+\begin{equation}\label{eq:alpha-star}
+ \alpha_* := \frac{2}{\pi}\left(\frac{5}{2}\right)^{1/3} \max_{t \in (0, t_*)} \Bigl[t^{2/3}\bigl(1 - \Phi(t)\bigr)\Bigr] > 0,
+\end{equation}
+we obtain $E_\Lambda^D(N, M; \alpha) > 0$ whenever $0 < \alpha < \alpha_* \min(k_{F,\uparrow}, k_{F,\downarrow})$, while the endpoint $\alpha = 0$ is already covered by Theorem~\ref{thm:bertsch} (giving $E_\Lambda^D(N, N; \alpha) > 0$ for all $0 \le \alpha < \alpha_* k_F$). Evaluating at the rational point $t = 1/3$ gives $\Phi(1/3) = \frac{3}{8} + \frac{1}{6}\ln 2 < 0.4906$, whence $\alpha_* > \frac{2}{\pi}(5/2)^{1/3} 3^{-2/3}(1 - 0.4906) > 0.211 > 1/5$ (numerically, the maximum is attained at $t_{\mathrm{BEC}} \approx 0.3352$ with $\alpha_* \approx 0.2116$).
+
+Finally, for the high-density bound at any fixed $\alpha \ge 0$ and arbitrary $N, M \ge 1$, take $\kappa_\sigma := t_*^{2/3} k_{F,\sigma}$, $\lambda_{0,\sigma} := (1 - t_*^2)\kappa_\sigma^2$ (so $J_3(\kappa_\sigma, \lambda_{0,\sigma}) = 0$), and
+\[
+ \lambda_\sigma := \bigl(\sqrt{\lambda_{0,\sigma}} + \alpha\bigr)^2 = \lambda_{0,\sigma} + 2\alpha\sqrt{\lambda_{0,\sigma}} + \alpha^2.
+\]
+By Lemma~\ref{lem:J3-eval}(ii), $J_3(\kappa_\sigma, \lambda_\sigma) \ge \frac{\alpha}{8\pi}$ for both species. Substituting into part~(i) and noting $\sqrt{\lambda_{0,\sigma}} = t_*^{2/3}\sqrt{1 - t_*^2}\, k_{F,\sigma}$ gives the explicit global bound
+\begin{equation}\label{eq:bec-superstab}
+ E_\Lambda^D(N, M; \alpha) \ge t_*^{10/3} E_{\mathrm{free}}^{\mathrm{TF}}(N, M; \Lambda) - 2\alpha t_*^{2/3}\sqrt{1 - t_*^2}\bigl(N k_{F,\uparrow} + M k_{F,\downarrow}\bigr) - (N + M)\alpha^2,
+\end{equation}
+which in particular implies $E_\Lambda^D(N, N; \alpha) \ge (t_*^{10/3} - O(\alpha/k_F) - O(\alpha^2/k_F^2)) E_{\mathrm{free}}^{\mathrm{TF}}(N, N; \Lambda)$ as $\alpha/k_F \to 0^+$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:2d} (2D logarithmic cancellation and high-density Fermi pressure)}
+
+\begin{proof}[Proof of Theorem~\ref{thm:2d}]
+(i) For $\kappa \ge 0$ and $\lambda > 0$, let $J_2(\kappa, \lambda)$ be the integral~\eqref{eq:J-def} for $d = 2$ with $h_\sigma(p) = \min(|p|^2, \kappa^2)$ and $\lambda_\sigma = \lambda$. Passing to polar coordinates with $u = |p|^2$ (so $\frac{dp}{(2\pi)^2} = \frac{du}{4\pi}$) gives
+\begin{align}
+ J_2(\kappa, \lambda)
+ &= \frac{1}{8\pi}\left[\int_0^{\kappa^2}\left(\frac{1}{u + B/2} - \frac{1}{\lambda}\right) du + \int_{\kappa^2}^\infty\left(\frac{1}{u + B/2} - \frac{1}{u - \kappa^2 + \lambda}\right) du\right] \nonumber \\
+ &= \frac{1}{8\pi}\left[\ln\frac{\kappa^2 + B/2}{B/2} - \frac{\kappa^2}{\lambda} + \lim_{R \to \infty}\left(\ln\frac{R + B/2}{R - \kappa^2 + \lambda} - \ln\frac{\kappa^2 + B/2}{\lambda}\right)\right] \nonumber \\
+ &= \frac{1}{8\pi}\left(\ln\frac{2\lambda}{B} - \frac{\kappa^2}{\lambda}\right),\label{eq:J2-exact}
+\end{align}
+where the intermediate scale $\ln(\kappa^2 + B/2)$ cancels identically. Since $|E_b| = B e^\alpha$, we have
+\[
+ J_2(\kappa, \lambda) - \frac{\alpha}{8\pi} = \frac{1}{8\pi}\left(\ln\frac{2\lambda}{|E_b|} - \frac{\kappa^2}{\lambda}\right),
+\]
+so condition~\eqref{eq:master-cond} is equivalent to $\frac{1}{2}\bigl(\ln\frac{2\lambda_\uparrow}{|E_b|} - \frac{\kappa_\uparrow^2}{\lambda_\uparrow} + \ln\frac{2\lambda_\downarrow}{|E_b|} - \frac{\kappa_\downarrow^2}{\lambda_\downarrow}\bigr) \ge 0$. Applying~\eqref{eq:master-bly} with $I_2(\kappa) = \kappa^4/(8\pi)$ proves part~(i).
+
+(ii) Set $D_\sigma := 2 k_{F,\sigma}^2 / |E_b| > 0$, and choose $\kappa_\sigma := k_{F,\sigma}$ and $\lambda_\sigma := k_{F,\sigma}^2 / W(D_\sigma) > 0$. By definition of the principal Lambert $W$ branch ($W(D) e^{W(D)} = D$),
+\[
+ \ln\frac{2\lambda_\sigma}{|E_b|} = \ln\frac{D_\sigma}{W(D_\sigma)} = W(D_\sigma) = \frac{\kappa_\sigma^2}{\lambda_\sigma},
+\]
+so the condition in part~(i) holds with equality for each species. Substituting into part~(i) and using $|\Lambda| k_{F,\sigma}^4/(8\pi) = \frac{1}{2} N_\sigma k_{F,\sigma}^2$ from~\eqref{eq:ETF-2d} yields
+\[
+ N_\sigma(\kappa_\sigma^2 - \lambda_\sigma) - |\Lambda|\frac{\kappa_\sigma^4}{8\pi} = \left(\frac{1}{2} - \frac{1}{W(D_\sigma)}\right) N_\sigma k_{F,\sigma}^2 = \left(1 - \frac{2}{W(D_\sigma)}\right) \frac{1}{2} N_\sigma k_{F,\sigma}^2,
+\]
+establishing~\eqref{eq:2d-lambert}. Finally, for every $D \ge e$, setting $x := \ln D - \ln\ln D \ge 1$ gives $x e^x = (\ln D - \ln\ln D)\frac{D}{\ln D} = D\bigl(1 - \frac{\ln\ln D}{\ln D}\bigr) \le D$, so monotonicity of $x \mapsto x e^x$ yields $W(D) \ge \ln D - \ln\ln D$. Substituting this into~\eqref{eq:2d-lambert} for $N = M$ proves the high-density asymptotic bound.
+\end{proof}
+
+\begin{remark}[2D positivity threshold]
+From~\eqref{eq:2d-lambert}, $E_\Lambda^D(N, M; \alpha) > 0$ holds whenever $W(D_\sigma) > 2$, i.e., $k_{F,\sigma}^2 / |E_b| > e^2 \approx 7.389$ for both species. Optimizing $\kappa_\sigma$ in Theorem~\ref{thm:2d}(i) with $r := \kappa_\sigma^2/\lambda_\sigma > 1$ and $\lambda_\sigma = \frac{1}{2}|E_b| e^r$ yields the positivity condition $k_{F,\sigma}^2 / |E_b| > \frac{r^2 e^r}{4(r - 1)}$; since $\frac{d}{dr}\ln\frac{r^2 e^r}{r - 1} = \frac{r^2 - 2}{r(r - 1)}$, this is minimized uniquely at $r_0 = \sqrt{2}$, sharpening the positivity threshold to
+\[
+ \frac{k_{F,\sigma}^2}{|E_b|} > \frac{(\sqrt{2} + 1) e^{\sqrt{2}}}{2} \approx 4.965 < 5.
+\]
+\end{remark}
+
+\section{Exact global optimality of the threshold dispersion splitting}\label{sec:optimality}
+
+In this section we prove Theorem~\ref{thm:optimality}: among all pairs of bounded, measurable, even momentum-space splittings $h_\uparrow, h_\downarrow : \mathbb{R}^3 \to [0, \infty)$ satisfying~\eqref{eq:h-admissible} with $\eta_\sigma := \|h_\sigma\|_\infty < \infty$ and $\eta_\sigma - h_\sigma \in L^1(\mathbb{R}^3)$, and all $\lambda_\uparrow, \lambda_\downarrow > 0$ obeying the unitary Birman--Schwinger condition $\frac{1}{2}(J_3[h_\uparrow, \lambda_\uparrow] + J_3[h_\downarrow, \lambda_\downarrow]) \ge 0$, the symmetric piecewise-flat threshold cutoff $h_\uparrow^*(p) = h_\downarrow^*(p) = \min(|p|^2, \kappa^2)$ uniquely maximizes the resulting spin-balanced Berezin--Li--Yau energy lower bound, with exact maximum ratio $t_*^{10/3}$. The proof is elementary and computer-free, proceeding in three stages: (1) an exact convex Lagrange-duality reduction for a common profile at fixed $\eta = \|h\|_\infty$ to the one-parameter family of flat-bottomed cutoffs $h_c(q) = \min(\eta, (|q|^2 - c)_+)$, (2) an exact one-dimensional ODE and Jensen-inequality proof that $c = 0$ is the unique global maximizer, and (3) a concavity averaging reduction showing that any species-dependent pair $(h_\uparrow, \lambda_\uparrow; h_\downarrow, \lambda_\downarrow)$ is dominated by its symmetric average.
+
+\subsection{Scale-invariant formulation}
+Let $d = 3$, $\alpha = 0$, $N = M \ge 1$, and $\Lambda \subset \mathbb{R}^3$ be nonempty, bounded, and open. We first analyze the common-profile case $h_\uparrow = h_\downarrow = h$, $\lambda_\uparrow = \lambda_\downarrow = \lambda$. Given any measurable even function $h : \mathbb{R}^3 \to [0, \infty)$ satisfying $0 \le h(p) \le |p|^2$ with $\eta := \|h\|_\infty \in [0, \infty)$ and $\eta - h \in L^1(\mathbb{R}^3)$, and any $\lambda > 0$ obeying
+\begin{equation}\label{eq:opt-constraint}
+ J_3[h, \lambda] := \frac{1}{2}\int_{\mathbb{R}^3} \frac{dp}{(2\pi)^3} \left(\frac{1}{|p|^2} - \frac{1}{|p|^2 - h(p) + \lambda}\right) \ge 0,
+\end{equation}
+combining Theorem~\ref{thm:master} (with $h_\uparrow = h_\downarrow = h$, $\lambda_\uparrow = \lambda_\downarrow = \lambda$) and Lemma~\ref{lem:bly} yields the lower bound
+\begin{equation}\label{eq:opt-functional}
+ E_\Lambda^D(N, N; 0) \ge \mathcal{B}_\Lambda(N; h, \lambda) := 2N(\eta - \lambda) - 2|\Lambda|\int_{\mathbb{R}^3} \frac{dp}{(2\pi)^3}\bigl(\eta - h(p)\bigr).
+\end{equation}
+(If $\eta - h \notin L^1(\mathbb{R}^3)$, the right-hand side of~\eqref{eq:bly-general} is $-\infty$.)
+
+If $\eta \le \lambda$, then $\mathcal{B}_\Lambda(N; h, \lambda) \le 0 < t_*^{10/3} E_{\mathrm{free}}^{\mathrm{TF}}(N, N; \Lambda)$ trivially, so we assume $\eta > \lambda$. Rescaling momenta by $p = \sqrt{\lambda}\, q$ and defining $\tilde{h}(q) := h(\sqrt{\lambda}\, q)/\lambda$ and $\tilde\eta := \eta/\lambda > 1$, we have $0 \le \tilde{h}(q) \le \min(|q|^2, \tilde\eta)$ and
+\[
+ J_3[h, \lambda] = \sqrt{\lambda}\, J_3[\tilde{h}, 1], \qquad \int_{\mathbb{R}^3} \frac{dp}{(2\pi)^3}\bigl(\eta - h(p)\bigr) = \lambda^{5/2} I(\tilde{h}, \tilde\eta),
+\]
+where
+\begin{equation}\label{eq:I-G-def}
+\begin{aligned}
+ I(\tilde{h}, \tilde\eta) &:= \int_{\mathbb{R}^3} \frac{dq}{(2\pi)^3}\bigl(\tilde\eta - \tilde{h}(q)\bigr) > 0, \\
+ G(\tilde{h}) &:= -2 J_3[\tilde{h}, 1] = \int_{\mathbb{R}^3} \frac{dq}{(2\pi)^3}\left(\frac{1}{|q|^2 - \tilde{h}(q) + 1} - \frac{1}{|q|^2}\right) \le 0.
+\end{aligned}
+\end{equation}
+For any fixed profile $\tilde{h}$, maximizing $\mathcal{B}_\Lambda(N; h_\lambda, \lambda) = 2N(\tilde\eta - 1)\lambda - 2|\Lambda| I(\tilde{h}, \tilde\eta) \lambda^{5/2}$ over the scale parameter $\lambda > 0$ (where $h_\lambda(p) := \lambda \tilde{h}(p/\sqrt{\lambda})$ preserves $G(\tilde{h}) \le 0$) attains its unique maximum at $\lambda^{3/2} = \frac{2N(\tilde\eta - 1)}{5|\Lambda| I(\tilde{h}, \tilde\eta)}$. Using $E_{\mathrm{free}}^{\mathrm{TF}}(N, N; \Lambda) = \frac{6}{5} N k_F^2$ and $N/|\Lambda| = k_F^3/(6\pi^2)$ (so $\frac{2N}{5|\Lambda| I} = \frac{k_F^3}{15\pi^2 I}$), we obtain the exact scale-invariant ratio
+\begin{equation}\label{eq:Xi-def}
+ \max_{\lambda > 0} \frac{\mathcal{B}_\Lambda(N; h_\lambda, \lambda)}{E_{\mathrm{free}}^{\mathrm{TF}}(N, N; \Lambda)} = \Xi(\tilde{h}, \tilde\eta) := \frac{(\tilde\eta - 1)^{5/3}}{\bigl(15\pi^2\, I(\tilde{h}, \tilde\eta)\bigr)^{2/3}}.
+\end{equation}
+Dropping tildes, the common-profile case of Theorem~\ref{thm:optimality} is equivalent to proving that $\Xi(h, \eta) \le t_*^{10/3}$ for every $\eta > 1$ and every measurable $h$ with $0 \le h(q) \le \min(|q|^2, \eta)$, $\eta - h \in L^1(\mathbb{R}^3)$, and $G(h) \le 0$, with equality if and only if $\eta = \eta_* := (1 - t_*^2)^{-1}$ and $h(q) = \min(|q|^2, \eta_*)$ for almost every $q \in \mathbb{R}^3$.
+
+\subsection{Exact convex duality reduction for fixed \texorpdfstring{$\eta$}{eta}}
+
+\begin{proposition}[Reduction to flat-bottomed cutoffs]\label{prop:opt-fixed-eta}
+Fix $\eta > 1$ and set $\eta_* := (1 - t_*^2)^{-1}$.
+\begin{enumerate}
+ \item[(i)] If $1 < \eta \le \eta_*$, then every measurable $h$ with $0 \le h(q) \le \min(|q|^2, \eta)$, $\eta - h \in L^1(\mathbb{R}^3)$, and $G(h) \le 0$ satisfies $\Xi(h, \eta) \le (1 - \eta^{-1})^{5/3} \le t_*^{10/3}$, with equality if and only if $\eta = \eta_*$ and $h(q) = \min(|q|^2, \eta_*)$ a.e.
+ \item[(ii)] If $\eta > \eta_*$, then there exists a unique $c = c(\eta) > 0$ such that the flat-bottomed cutoff
+ \begin{equation}\label{eq:hc-def}
+  h_c(q) := \min\bigl(\eta,\, (|q|^2 - c)_+\bigr)
+ \end{equation}
+ satisfies $G(h_c) = 0$. Moreover, every measurable $h$ with $0 \le h(q) \le \min(|q|^2, \eta)$, $\eta - h \in L^1(\mathbb{R}^3)$, and $G(h) \le 0$ obeys $I(h, \eta) \ge I(h_c, \eta)$ (hence $\Xi(h, \eta) \le \Xi(h_c, \eta)$), with equality if and only if $h = h_c$ a.e.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) For any $0 \le h(q) \le h_0(q) := \min(|q|^2, \eta)$, we have $\eta - h(q) \ge \eta - h_0(q)$ pointwise, so $I(h, \eta) \ge I(h_0, \eta) = \frac{\eta^{5/2}}{15\pi^2}$, with equality if and only if $h = h_0$ a.e. Substituting into~\eqref{eq:Xi-def} gives
+\[
+ \Xi(h, \eta) \le \frac{(\eta - 1)^{5/3}}{(\eta^{5/2})^{2/3}} = \left(1 - \frac{1}{\eta}\right)^{5/3} \le \left(1 - \frac{1}{\eta_*}\right)^{5/3} = t_*^{10/3},
+\]
+with equality if and only if $\eta = \eta_*$ and $h = h_0$ a.e. (note that $G(h_0) = 0$ at $\eta = \eta_*$ by Lemma~\ref{lem:J3-eval}(i)).
+
+(ii) Fix $\eta > \eta_*$. For each $c \ge 0$, $h_c(q)$ is continuous and nonincreasing in $c$, with $h_0(q) = \min(|q|^2, \eta)$ and $h_c(q) \to 0$ pointwise as $c \to \infty$ (with $0 \le h_c \le h_0$). Since $y \mapsto (|q|^2 - y + 1)^{-1}$ is strictly increasing on $[0, |q|^2]$, $c \mapsto G(h_c)$ is continuous and strictly decreasing on $[0, \infty)$. At $c = 0$, Lemma~\ref{lem:J3-eval}(i) with $t = \sqrt{1 - \eta^{-1}} > t_*$ gives
+\[
+ G(h_0) = \frac{\sqrt{\eta}}{2\pi^2}\bigl(\Phi(\sqrt{1 - \eta^{-1}}) - 1\bigr) > 0,
+\]
+whereas by dominated convergence $\lim_{c \to \infty} G(h_c) = G(0) = -\frac{1}{4\pi} < 0$. Hence there is a unique $c = c(\eta) > 0$ such that $G(h_c) = 0$.
+
+Now set $\nu := (1 + c)^2 > 1$, and consider for each $q \in \mathbb{R}^3 \setminus \{0\}$ the pointwise Lagrangian
+\[
+ L_q(y) := (\eta - y) + \nu \left(\frac{1}{|q|^2 - y + 1} - \frac{1}{|q|^2}\right), \qquad y \in \bigl[0, \min(|q|^2, \eta)\bigr].
+\]
+Differentiating in $y$ gives
+\[
+ L_q'(y) = -1 + \frac{(1 + c)^2}{(|q|^2 - y + 1)^2}, \qquad L_q''(y) = \frac{2(1 + c)^2}{(|q|^2 - y + 1)^3} > 0.
+\]
+Thus $L_q$ is strictly convex on $[0, \min(|q|^2, \eta)]$, and its unconstrained stationary point $y = |q|^2 - c$ clamped to $[0, \min(|q|^2, \eta)]$ is precisely $h_c(q)$:
+\begin{itemize}
+ \item if $|q|^2 \le c$, then $|q|^2 - y + 1 \le 1 + c$ for all $y \ge 0$, so $L_q'(y) \ge 0$ and the unique minimizer is $y = 0 = h_c(q)$;
+ \item if $c < |q|^2 < c + \eta$, then $L_q'(y) = 0$ uniquely at $y = |q|^2 - c = h_c(q) \in (0, \min(|q|^2, \eta))$;
+ \item if $|q|^2 \ge c + \eta$, then $|q|^2 - y + 1 \ge 1 + c$ for all $y \le \eta$, so $L_q'(y) \le 0$ and the unique minimizer is $y = \eta = h_c(q)$.
+\end{itemize}
+Consequently, for every measurable $h$ with $0 \le h(q) \le \min(|q|^2, \eta)$ and $G(h) \le 0$, we have $L_q(h(q)) \ge L_q(h_c(q))$ pointwise with strict inequality wherever $h(q) \ne h_c(q)$. Integrating over $\mathbb{R}^3$ (both $\eta - h$ and the resolvent difference are integrable) yields
+\[
+ I(h, \eta) \ge I(h, \eta) + \nu G(h) = \int_{\mathbb{R}^3} \frac{dq}{(2\pi)^3} L_q(h(q)) \ge \int_{\mathbb{R}^3} \frac{dq}{(2\pi)^3} L_q(h_c(q)) = I(h_c, \eta) + \nu G(h_c) = I(h_c, \eta),
+\]
+with equality if and only if $h = h_c$ a.e.
+\end{proof}
+
+\subsection{Strict suboptimality of all \texorpdfstring{$c > 0$}{c > 0} via exact ODE and Jensen bounds}
+By Proposition~\ref{prop:opt-fixed-eta}, the common-profile case of Theorem~\ref{thm:optimality} is reduced to proving that $\Xi(h_c, \eta) < t_*^{10/3}$ for every $\eta > \eta_*$ and its unique $c = c(\eta) > 0$.
+
+Reparametrize $(\eta, c)$ with $\eta > \eta_*$, $c > 0$ by setting
+\[
+ \kappa := \sqrt{\eta + c} > 0, \qquad s := \frac{c}{\kappa^2} \in (0, 1), \qquad t := \frac{\sqrt{\eta - 1}}{\kappa} \in (0, 1).
+\]
+Observe that $1 - t^2 = \frac{1 + c}{\kappa^2} > \frac{c}{\kappa^2} = s$, so every feasible pair satisfies $0 < s < 1 - t^2$ (with $a := \sqrt{1 - t^2 - s} = \kappa^{-1} > 0$). Computing $I(h_c, \eta)$ in spherical coordinates ($r = \kappa u$) gives
+\begin{align*}
+ I(h_c, \eta)
+ &= \frac{\kappa^5}{2\pi^2}\left[\int_0^{\sqrt{s}} (1 - s) u^2\, du + \int_{\sqrt{s}}^1 (1 - u^2) u^2\, du\right] \\
+ &= \frac{\kappa^5}{2\pi^2}\left[\int_0^1 (1 - u^2) u^2\, du - \int_0^{\sqrt{s}} (s - u^2) u^2\, du\right]
+ = \frac{\kappa^5}{15\pi^2}\bigl(1 - s^{5/2}\bigr).
+\end{align*}
+Substituting $15\pi^2 I(h_c, \eta) = \kappa^5(1 - s^{5/2})$ and $\eta - 1 = t^2 \kappa^2$ into~\eqref{eq:Xi-def} yields the closed-form formula
+\begin{equation}\label{eq:Xi-1d}
+ \Xi(h_c, \eta) = \frac{t^{10/3}}{\bigl(1 - s^{5/2}\bigr)^{2/3}}.
+\end{equation}
+Similarly, on $|q| = \kappa u$ we have $|q|^2 - h_c(q) + 1 = \kappa^2(u^2 + a^2)$ for $u < \sqrt{s}$, $\kappa^2(1 - t^2)$ for $\sqrt{s} \le u \le 1$, and $\kappa^2(u^2 - t^2)$ for $u > 1$. Comparing with the $c = 0$ integral of Lemma~\ref{lem:J3-eval}(i) shows that $G(h_c) = 0$ is equivalent to
+\begin{equation}\label{eq:opt-1d-eq}
+ 1 - \Phi(t) = \Delta(s, t) := \int_0^{\sqrt{s}} u^2 \left(\frac{1}{u^2 + a^2} - \frac{1}{1 - t^2}\right) du = \int_0^{\sqrt{s}} \frac{u^2(s - u^2)}{(1 - t^2)(1 - t^2 - s + u^2)}\, du,
+\end{equation}
+where $a = \sqrt{1 - t^2 - s} > 0$; evaluating the elementary integral explicitly also gives
+\begin{equation}\label{eq:Delta-closed}
+ \Delta(s, t) = \sqrt{s} - a \arctan\!\left(\frac{\sqrt{s}}{a}\right) - \frac{s^{3/2}}{3(1 - t^2)}.
+\end{equation}
+Notice that $\Delta(s, t) > 0$ for $s \in (0, 1 - t^2)$, so~\eqref{eq:opt-1d-eq} forces $\Phi(t) < 1$ and hence $t \in (0, t_*)$.
+
+\begin{lemma}[Strict suboptimality of $s > 0$]\label{lem:opt-1d}
+For every $t \in (0, t_*)$ and every $s \in (0, 1 - t^2)$ satisfying $1 - \Phi(t) = \Delta(s, t)$, we have
+\[
+ \frac{t^{10/3}}{(1 - s^{5/2})^{2/3}} < t_*^{10/3}.
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $t \in (0, t_*)$ and define $s_{\mathrm{crit}}(t) := \bigl(1 - (t/t_*)^5\bigr)^{2/5} \in (0, 1)$, so that $\frac{t^{10/3}}{(1 - s^{5/2})^{2/3}} < t_*^{10/3}$ is equivalent to $s < s_{\mathrm{crit}}(t)$. Since the integrand in~\eqref{eq:opt-1d-eq} is strictly increasing in $s \in (0, 1 - t^2)$ (its denominator $1 - t^2 - s + u^2$ decreases while its numerator $u^2(s - u^2)$ increases and the integration range $[0, \sqrt{s}]$ expands), $s \mapsto \Delta(s, t)$ is strictly increasing on $(0, 1 - t^2)$. Thus it suffices to show that for every $t \in (0, t_*)$, either $s_{\mathrm{crit}}(t) \ge 1 - t^2$ (making $s \ge s_{\mathrm{crit}}(t)$ impossible since $s < 1 - t^2$), or $s_{\mathrm{crit}}(t) < 1 - t^2$ and $\Delta(s_{\mathrm{crit}}(t), t) > 1 - \Phi(t)$. We verify this across three exhaustive intervals using only the elementary bracket $31/50 < t_* < 5/8$ from~\eqref{eq:tstar-bracket}.
+
+\medskip
+\noindent\emph{Step 1: $t \in (0, 0.56]$.} Consider $g(t) := (t/t_*)^5 + (1 - t^2)^{5/2}$. Since
+\[
+ g'(t) = 5t\left[\frac{t^3}{t_*^5} - (1 - t^2)^{3/2}\right],
+\]
+and $t^3/t_*^5$ is strictly increasing while $(1 - t^2)^{3/2}$ is strictly decreasing on $(0, 1)$, $g$ has a unique critical point (a strict minimum) on $(0, 1)$. Moreover $g(0) = 1$, and using $t_* > 0.62$ from~\eqref{eq:tstar-bracket},
+\[
+ g(0.56) < \left(\frac{0.56}{0.62}\right)^5 + (1 - 0.56^2)^{5/2} < 0.6012 + 0.3906 = 0.9918 < 1.
+\]
+Therefore $g(t) < 1$ on $(0, 0.56]$, i.e., $1 - (t/t_*)^5 > (1 - t^2)^{5/2}$, so $s_{\mathrm{crit}}(t) > 1 - t^2 > s$.
+
+\medskip
+\noindent\emph{Step 2: $t \in [0.58, t_*)$.} Define $R(t) := 1 - \frac{15}{2}(1 - t^2)^2 \bigl(1 - \Phi(t)\bigr)$ for $t \in (0, t_*)$. Substituting $\frac{t}{2}\ln\frac{1+t}{1-t} = \Phi(t) - \frac{1}{3(1-t^2)}$ into~\eqref{eq:Phi-deriv} yields the exact algebraic cancellation
+\begin{align*}
+ t(1 - t^2)^2 \Phi'(t)
+ &= \frac{2}{3} t^2 + t^2(1 - t^2) + (1 - t^2)^2\left(\Phi(t) - \frac{1}{3(1 - t^2)}\right) \\
+ &= \frac{2}{3} - (1 - t^2)^2\bigl(1 - \Phi(t)\bigr),
+\end{align*}
+where we used $\frac{2}{3} t^2 + t^2(1 - t^2) - \frac{1}{3}(1 - t^2) + (1 - t^2)^2 = \frac{2}{3}$. Differentiating $R(t)$ then gives
+\begin{align*}
+ t R'(t) - 5 R(t)
+ &= 30 t^2(1 - t^2)\bigl(1 - \Phi(t)\bigr) + \frac{15}{2} t(1 - t^2)^2 \Phi'(t) - 5 + \frac{75}{2}(1 - t^2)^2\bigl(1 - \Phi(t)\bigr) \\
+ &= 30(1 - t^2)\bigl(1 - \Phi(t)\bigr) = \frac{4\bigl(1 - R(t)\bigr)}{1 - t^2}.
+\end{align*}
+Equivalently, $\frac{d}{dt}\bigl(t^{-5} R(t)\bigr) = \frac{4(1 - R(t))}{t^6(1 - t^2)}$. Integrating from $t$ to $t_*$ (where $R(t_*) = 1$) and using that $u \mapsto \frac{1 - R(u)}{1 - u^2} = \frac{15}{2}(1 - u^2)(1 - \Phi(u))$ is strictly decreasing on $[t, t_*]$, we obtain
+\begin{equation}\label{eq:ode-bound}
+ \left(\frac{t}{t_*}\right)^5 - R(t) = 4 t^5 \int_t^{t_*} \frac{1 - R(u)}{u^6(1 - u^2)}\, du \le \frac{4\bigl(1 - R(t)\bigr)}{1 - t^2}\, t^5 \int_t^{t_*} \frac{du}{u^6} = \frac{4 s_{\mathrm{crit}}(t)^{5/2}}{5(1 - t^2)}\bigl(1 - R(t)\bigr).
+\end{equation}
+
+On the other hand, applying Jensen's inequality in~\eqref{eq:opt-1d-eq} to the strictly convex function $w \mapsto \frac{w}{1 - t^2 - w}$ on $[0, 1 - t^2)$ with probability measure $d\mu(u) := \frac{3}{s^{3/2}} u^2\, du$ on $[0, \sqrt{s}]$ and random variable $w(u) := s - u^2$ (whose mean is $\int_0^{\sqrt{s}} (s - u^2)\, d\mu(u) = \frac{2}{5} s$) yields, for every $s \in (0, 1 - t^2)$,
+\begin{equation}\label{eq:jensen-delta}
+ \Delta(s, t) = \frac{s^{3/2}}{3(1 - t^2)} \int_0^{\sqrt{s}} \frac{w(u)}{1 - t^2 - w(u)}\, d\mu(u) > \frac{2 s^{5/2}}{15(1 - t^2)\bigl(1 - t^2 - \frac{2}{5} s\bigr)}.
+\end{equation}
+Multiplying by $\frac{15}{2}(1 - t^2)^2$ and setting $s = s_{\mathrm{crit}}(t)$ (assuming $s_{\mathrm{crit}}(t) < 1 - t^2$, as otherwise we are done), the desired inequality $\Delta(s_{\mathrm{crit}}, t) > 1 - \Phi(t)$ follows from~\eqref{eq:jensen-delta} provided
+\[
+ \frac{s_{\mathrm{crit}}^{5/2}}{1 - \frac{2 s_{\mathrm{crit}}}{5(1 - t^2)}} \ge 1 - R(t) \iff \frac{2 s_{\mathrm{crit}}}{5(1 - t^2)}\bigl(1 - R(t)\bigr) \ge \left(\frac{t}{t_*}\right)^5 - R(t).
+\]
+By~\eqref{eq:ode-bound}, this holds automatically whenever $2 s_{\mathrm{crit}} \ge 4 s_{\mathrm{crit}}^{5/2}$, i.e., $s_{\mathrm{crit}}(t) \le 2^{-2/3}$. For all $t \in [0.58, t_*)$, using $t_* < 5/8 = 0.625$ from~\eqref{eq:tstar-bracket}, we have
+\[
+ s_{\mathrm{crit}}(t) \le s_{\mathrm{crit}}(0.58) < \left(1 - \left(\frac{0.58}{0.625}\right)^5\right)^{2/5} < 0.6274 < 0.6299 < 2^{-2/3},
+\]
+completing Step~2.
+
+\medskip
+\noindent\emph{Step 3: $t \in [0.56, 0.58]$.} On this compact interval, if $s_{\mathrm{crit}}(t) \ge 1 - t^2$ we are done; otherwise $s_{\mathrm{crit}}(t) < 1 - t^2 \le 1 - 0.56^2 = 0.6864$, while $t_* > 0.62$ gives
+\[
+ s_{\mathrm{crit}}(t) \ge s_{\mathrm{crit}}(0.58) > \left(1 - \left(\frac{0.58}{0.62}\right)^5\right)^{2/5} > 0.6040 =: s_0.
+\]
+From~\eqref{eq:opt-1d-eq}, $\Delta(s, t)$ is strictly increasing in $s$ and strictly decreasing in $1 - t^2$, so $\Delta(s_{\mathrm{crit}}(t), t) \ge \Delta(s_0, 0.56)$. Using the elementary inequality $\arctan(y) > \frac{y}{1 + y^2}$ for $y > 0$ (since $\frac{d}{dy}(\arctan y - \frac{y}{1+y^2}) = \frac{2y^2}{(1+y^2)^2} > 0$) with $y = a_0/\sqrt{s_0}$, where $a_0 := \sqrt{0.6864 - 0.6040} = \sqrt{0.0824} < 0.2871$, we have
+\[
+ a_0 \arctan\!\left(\frac{\sqrt{s_0}}{a_0}\right) = a_0\left(\frac{\pi}{2} - \arctan\frac{a_0}{\sqrt{s_0}}\right) < \frac{\pi}{2} a_0 - \frac{a_0^2 \sqrt{s_0}}{s_0 + a_0^2} = \frac{\pi}{2} a_0 - \frac{0.0824\sqrt{0.604}}{0.6864}.
+\]
+Substituting into~\eqref{eq:Delta-closed} with $\sqrt{0.604} \in (0.7771, 0.7772)$ and $\frac{\pi}{2} < 1.5708$ yields
+\begin{align*}
+ \Delta(s_0, 0.56)
+ &> 0.7771 - (1.5708)(0.2871) + \frac{(0.0824)(0.7771)}{0.6864} - \frac{(0.604)(0.7772)}{3(0.6864)} \\
+ &> 0.7771 - 0.4510 + 0.0932 - 0.2280 = 0.1913.
+\end{align*}
+On the other hand, since $1 - \Phi(t)$ is strictly decreasing and $\frac{1}{2}\ln\frac{1+x}{1-x} > x + \frac{x^3}{3} + \frac{x^5}{5}$ at $x = 0.56$,
+\[
+ \Phi(0.56) > \frac{1}{3(0.6864)} + 0.56\left(0.56 + \frac{0.56^3}{3} + \frac{0.56^5}{5}\right) > 0.4856 + 0.3525 = 0.8381,
+\]
+so $1 - \Phi(t) \le 1 - \Phi(0.56) < 0.1619 < 0.1913 < \Delta(s_{\mathrm{crit}}(t), t)$. This closes Step~3 and proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:optimality}]
+First consider any admissible species-dependent pair $(h_\uparrow, \lambda_\uparrow; h_\downarrow, \lambda_\downarrow)$ satisfying $0 \le h_\sigma(p) \le |p|^2$ with $\eta_\sigma := \|h_\sigma\|_\infty < \infty$, $\eta_\sigma - h_\sigma \in L^1(\mathbb{R}^3)$, $\lambda_\sigma > 0$, and $\frac{1}{2}(J_3[h_\uparrow, \lambda_\uparrow] + J_3[h_\downarrow, \lambda_\downarrow]) \ge 0$. Set
+\[
+ \bar{h}(p) := \frac{1}{2}\bigl(h_\uparrow(p) + h_\downarrow(p)\bigr), \qquad \bar\lambda := \frac{1}{2}(\lambda_\uparrow + \lambda_\downarrow) > 0.
+\]
+Clearly $\bar{h}$ is measurable, even, and satisfies $0 \le \bar{h}(p) \le |p|^2$. Since $\eta_\sigma - h_\sigma \in L^1(\mathbb{R}^3)$ is nonnegative on infinite volume $\mathbb{R}^3$, for every $\varepsilon > 0$ the set $\{p \in \mathbb{R}^3 : h_\sigma(p) < \eta_\sigma - \varepsilon\}$ has finite measure, so $\bar{h} \ge \frac{1}{2}(\eta_\uparrow + \eta_\downarrow) - \varepsilon$ outside a set of finite measure; hence $\bar\eta := \|\bar{h}\|_\infty = \frac{1}{2}(\eta_\uparrow + \eta_\downarrow)$ and $\bar\eta - \bar{h} = \frac{1}{2}(\eta_\uparrow - h_\uparrow + \eta_\downarrow - h_\downarrow) \in L^1(\mathbb{R}^3)$. Thus at $N = M$, the Berezin--Li--Yau functional~\eqref{eq:bly-general} takes the exact same value on $(h_\uparrow, \lambda_\uparrow; h_\downarrow, \lambda_\downarrow)$ as on the symmetric pair $(\bar{h}, \bar\lambda; \bar{h}, \bar\lambda)$:
+\[
+ N(\eta_\uparrow - \lambda_\uparrow + \eta_\downarrow - \lambda_\downarrow) - |\Lambda|\int_{\mathbb{R}^3}\frac{dp}{(2\pi)^3}\bigl(\eta_\uparrow - h_\uparrow + \eta_\downarrow - h_\downarrow\bigr) = \mathcal{B}_\Lambda(N; \bar{h}, \bar\lambda).
+\]
+Moreover, since $x \mapsto -1/x$ is strictly concave on $(0, \infty)$, applying it pointwise to $x_\sigma(p) := |p|^2 - h_\sigma(p) + \lambda_\sigma > 0$ gives
+\[
+ J_3[\bar{h}, \bar\lambda] \ge \frac{1}{2}\bigl(J_3[h_\uparrow, \lambda_\uparrow] + J_3[h_\downarrow, \lambda_\downarrow]\bigr) \ge 0,
+\]
+with strict inequality unless $|p|^2 - h_\uparrow(p) + \lambda_\uparrow = |p|^2 - h_\downarrow(p) + \lambda_\downarrow$ a.e.
+
+Now apply the common-profile bound to $(\bar{h}, \bar\lambda)$: combining~\eqref{eq:Xi-def}, Proposition~\ref{prop:opt-fixed-eta},~\eqref{eq:Xi-1d}, and Lemma~\ref{lem:opt-1d} shows that $\mathcal{B}_\Lambda(N; \bar{h}, \bar\lambda) \le t_*^{10/3} E_{\mathrm{free}}^{\mathrm{TF}}(N, N; \Lambda)$, with equality if and only if $\bar{h}(p) = h^*(p) := \min(|p|^2, \kappa^2)$ a.e.\ and $\bar\lambda = \lambda^* := (1 - t_*^2)\kappa^2$ with $\kappa = t_*^{2/3} k_F$ (where $J_3[h^*, \lambda^*] = 0$). At equality, we must therefore have $J_3[\bar{h}, \bar\lambda] = \frac{1}{2}(J_3[h_\uparrow, \lambda_\uparrow] + J_3[h_\downarrow, \lambda_\downarrow]) = 0$, so strict concavity forces $h_\uparrow(p) - h_\downarrow(p) = \lambda_\uparrow - \lambda_\downarrow$ for a.e.\ $p \in \mathbb{R}^3$. Because $0 \le h_\sigma(p) \le |p|^2 \to 0$ as $|p| \to 0$, this forces $\lambda_\uparrow = \lambda_\downarrow = \lambda^*$ and hence $h_\uparrow(p) = h_\downarrow(p) = h^*(p)$ a.e.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\begin{thebibliography}{99}
+
+\bibitem{Baker99}
+G.~A. Baker, Jr., \emph{Neutron matter model}, Phys. Rev. C \textbf{60} (1999),
+  054311.
+
+\bibitem{Berezin72}
+F.~A. Berezin, \emph{Covariant and contravariant symbols of operators}, Math.
+  USSR Izv. \textbf{6} (1972), no.~5, 1117--1151.
+
+\bibitem{Bertsch99}
+G.~F. Bertsch, \emph{Many-body {X} challenge problem}, Int. J. Mod. Phys. B
+  \textbf{15} (2001), iii, ed. R. F. Bishop.
+
+\bibitem{Bloom75}
+P.~Bloom, \emph{Two-dimensional {F}ermi gas}, Phys. Rev. B \textbf{12} (1975),
+  125--129.
+
+\bibitem{CGZS11}
+J.~Carlson, S.~Gandolfi, K.~E. Schmidt, and S.~Zhang, \emph{Auxiliary-field
+  quantum {M}onte {C}arlo method for strongly paired fermions}, Phys. Rev. A
+  \textbf{84} (2011), 061602(R).
+
+\bibitem{DFT94}
+G.~F. Dell'Antonio, R.~Figari, and A.~Teta, \emph{Hamiltonians for systems of
+  {$N$} particles interacting through point interactions}, Ann. Inst. H.
+  Poincar\'e Phys. Th\'eor. \textbf{60} (1994), 253--290.
+
+\bibitem{FT12}
+D.~Finco and A.~Teta, \emph{Quadratic forms for the fermionic unitary gas
+  model}, Rep. Math. Phys. \textbf{69} (2012), 131--159.
+
+\bibitem{GPS08}
+S.~Giorgini, L.~P. Pitaevskii, and S.~Stringari, \emph{Theory of ultracold
+  atomic {F}ermi gases}, Rev. Mod. Phys. \textbf{80} (2008), 1215--1274.
+
+\bibitem{Goto26}
+Y.~Goto, \emph{Stability and thermodynamic limit of {$N+M$} fermion systems
+  with point interactions}, 2026, arXiv:2612.22150v2.
+
+\bibitem{GH22}
+M.~Griesemer and M.~Hofacker, \emph{From short-range to contact interactions in
+  two-dimensional many-body quantum systems}, Ann. Henri Poincar\'e \textbf{23}
+  (2022), 2769--2818.
+
+\bibitem{GL18}
+M.~Griesemer and U.~Linden, \emph{Stability of the two-dimensional {F}ermi
+  polaron}, Lett. Math. Phys. \textbf{108} (2018), 1837--1849.
+
+\bibitem{GL19}
+\bysame, \emph{Spectral theory of the {F}ermi polaron}, Ann. Henri Poincar\'e
+  \textbf{20} (2019), 1931--1967.
+
+\bibitem{HY57}
+K.~Huang and C.~N. Yang, \emph{Quantum-mechanical many-body problem with
+  hard-sphere interaction}, Phys. Rev. \textbf{105} (1957), 767--775.
+
+\bibitem{KSCZ12}
+M.~J.~H. Ku, A.~T. Sommer, L.~W. Cheuk, and M.~W. Zwierlein, \emph{Revealing
+  the superfluid lambda transition in the universal thermodynamics of a unitary
+  {F}ermi gas}, Science \textbf{335} (2012), no.~6068, 563--567.
+
+\bibitem{LiYau83}
+P.~Li and S.-T. Yau, \emph{On the {S}chr\"odinger equation and the eigenvalue
+  problem}, Commun. Math. Phys. \textbf{88} (1983), 309--318.
+
+\bibitem{Lieb89}
+E.~H. Lieb, \emph{Two theorems on the {H}ubbard model}, Phys. Rev. Lett.
+  \textbf{62} (1989), 1201--1204.
+
+\bibitem{LiebSeiringer10}
+E.~H. Lieb and R.~Seiringer, \emph{The stability of matter in quantum
+  mechanics}, Cambridge University Press, Cambridge, 2010.
+
+\bibitem{Matuzas26}
+J.~Matuzas, \emph{Rigorous bounds for the {B}ertsch parameter and the
+  {BCS}--{BEC} crossover}, Zenodo preprint, 2026,
+  \href{https://doi.org/10.5281/zenodo.25454581}{doi:10.5281/zenodo.25454581}.
+
+\bibitem{MS17}
+T.~Moser and R.~Seiringer, \emph{Stability of a fermionic {$N+1$} particle
+  system with point interactions}, Commun. Math. Phys. \textbf{356} (2017),
+  329--355.
+
+\bibitem{MS18}
+\bysame, \emph{Stability of the {$2+2$} fermionic system with point
+  interactions}, Math. Phys. Anal. Geom. \textbf{21} (2018), 19.
+
+\bibitem{MS19}
+\bysame, \emph{Energy contribution of a point-interacting impurity in a {F}ermi
+  gas}, Ann. Henri Poincar\'e \textbf{20} (2019), 1325--1365.
+
+\bibitem{Neko26a}
+Neko2333OWO, \emph{A uniform energy lower bound for the equal-mass
+  two-component unitary {F}ermi gas in a box and a positive lower bound on the
+  {D}irichlet-box {B}ertsch ratio}, Zenodo preprint, 2026,
+  \href{https://doi.org/10.5281/zenodo.24702908}{doi:10.5281/zenodo.24702908}.
+
+\bibitem{Neko26b}
+Neko2333OWO, \emph{A {L}ieb--{T}hirring inequality for the explicit
+  {T}er-{M}artirosyan--{S}kornyakov form of the two-component unitary {F}ermi
+  gas with equal masses}, Zenodo preprint, 2026,
+  \href{https://doi.org/10.5281/zenodo.24900202}{doi:10.5281/zenodo.24900202}.
+
+\bibitem{STM56}
+G.~V. Skornyakov and K.~A. Ter-Martirosyan, \emph{Three body problem for short
+  range forces. {I}. {S}cattering of low energy neutrons by deuterons}, Sov.
+  Phys. JETP \textbf{4} (1957), 648--661.
+
+\bibitem{Tasaki20}
+H.~Tasaki, \emph{Physics and mathematics of quantum many-body systems},
+  Graduate Texts in Physics, Springer, Cham, 2020.
+
+\bibitem{WuPeng26}
+P.~Wu and Q.~Peng, \emph{The {B}ertsch parameter for a family of resonant
+  lattice {F}ermi gases}, Zenodo preprint, 2026,
+  \href{https://doi.org/10.5281/zenodo.25696679}{doi:10.5281/zenodo.25696679}.
+
+\bibitem{Zwerger12}
+W.~Zwerger (ed.), \emph{The {BCS}--{BEC} crossover and the unitary {F}ermi
+  gas}, Lecture Notes in Physics, vol. 836, Springer, Berlin, 2012.
+
+\end{thebibliography}
+
+\end{document}
