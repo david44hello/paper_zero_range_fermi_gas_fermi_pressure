@@ -1,0 +1,21 @@
+# Copyright (C) Dave Goel 2026--now. See LICENSE.
+name = "bertsch_fermi_gas"
+version = "1.0.0"
+defaultTargets = ["BertschFermiGas", "RegistrySolution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "BertschFermiGas"
+leanOptions = { pp.unicode.fun = true, autoImplicit = false, relaxedAutoImplicit = false }
+
+[[lean_lib]]
+name = "RegistryChallenge"
+leanOptions = { pp.unicode.fun = true, autoImplicit = false, relaxedAutoImplicit = false }
+
+[[lean_lib]]
+name = "RegistrySolution"
+leanOptions = { pp.unicode.fun = true, autoImplicit = false, relaxedAutoImplicit = false }

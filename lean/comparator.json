@@ -1,0 +1,15 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "BertschFermiGas.Paper.theorem_1_6",
+    "BertschFermiGas.Paper.proposition_2_1",
+    "BertschFermiGas.Paper.proposition_2_2"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

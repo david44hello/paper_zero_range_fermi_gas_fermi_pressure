@@ -1,0 +1,145 @@
+version: v0.4
+project:
+  name: "Finite-lattice stability and variational optimality for the zero-range attractive Fermi gas"
+  description: >-
+    Three completely unconditional declarations from version 1 of Strongly Polarized Unitary Fermi
+    Gases Keep Their Full Fermi Pressure, and the Bertsch Parameter Exceeds 1/5, using
+    zero external structures. BertschFermiGas.Paper.theorem_1_6 proves that for every N >= 1 and
+    nonempty bounded open Lambda in R^3, with t_* the unique root in (0, 1) of Phi(t) = 1, the
+    symmetric threshold cutoff h^*(p) = min(|p|^2, kappa_*^2) with kappa_* = t_*^(2/3) k_F(N, |Lambda|)
+    and lambda_* = (1 - t_*^2) kappa_*^2 > 0 attains and uniquely maximizes BLYFunctional3 at N = M
+    over all Borel-measurable admissible pairs (h_up, eta_up), (h_down, eta_down) (where admissible
+    means Borel-measurable even h with 0 <= h(p) <= min(|p|^2, eta) pointwise and eta - h integrable,
+    forcing eta = ess sup h) and all positive species shifts lambda_up, lambda_down > 0 obeying
+    (1/2)(J_3[h_up, lambda_up] + J_3[h_down, lambda_down]) >= 0, with equality iff h_up = h^* a.e.,
+    h_down = h^* a.e., eta_up = eta_down = kappa_*^2, and lambda_up = lambda_down = lambda_*;
+    that BLYFunctional3 bounds the continuum ground-state energy (Theorem 3.3, Lemma 4.1) is not
+    proved in this minimal copy. BertschFermiGas.Paper.proposition_2_1 proves the abstract
+    finite-lattice (N+1)+(N+1) energy stability step Eq. (2.6) of Proposition 2.1 for any real
+    symmetric positive semidefinite hopping matrix T, positive shift mu > 0, resolvent (T + mu I) G = I,
+    and U >= 0 with U G(x, x) <= 2 at every site. BertschFermiGas.Paper.proposition_2_2 proves
+    the finite-lattice (N+1)+(M+1) species-dependent SVD decoupling energy stability step of
+    Proposition 2.2 for real symmetric positive semidefinite T_up, T_down, shifts mu_up, mu_down > 0,
+    resolvents (T_sigma + mu_sigma I) G_sigma = I with positive diagonal bounds G_sigma(x, x) <= g_sigma
+    (g_sigma > 0), and the sufficient geometric-mean coupling condition 0 <= U <= 2 / sqrt(g_up g_down).
+    Both lattice declarations prove abstract matrix forms of the finite-lattice steps, with symmetry
+    and positive semidefiniteness of the hopping matrices as hypotheses; that the paper's torus
+    matrices satisfy them, and the infinite-lattice a Z^d large-torus and general-h statements of
+    Propositions 2.1 and 2.2, are not proved here.
+    Lemma 4.2, Proposition 5.1, and Lemma 5.2 are proved in the library and are not compared as
+    standalone targets; the proof of Theorem 1.6 uses Proposition 5.1, Lemma 5.2, and parts (i)
+    and (iii) of Lemma 4.2, but not part (ii). The continuum STM theorems (Theorem 1.1,
+    Corollary 1.2, Theorems 1.3-1.5, Remark 4.4, Lemma 3.1, Proposition 3.2, Theorem 3.3,
+    Lemma 4.1), the infinite-lattice forms of Propositions 2.1-2.2, and the decimal evaluations
+    of Remark 4.3 are outside this minimal comparison copy.
+  authors: [Dave Goel]
+  license: CC-BY-NC-SA-4.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math-ph, cond-mat.quant-gas]
+  msc2020: [81V74, 82B10, 49K21]
+sources:
+- title: "Strongly Polarized Unitary Fermi Gases Keep Their Full Fermi Pressure, and the Bertsch Parameter Exceeds 1/5"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25748033
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25748033
+  relationship: formalizes
+  note: >-
+    Theorem numbers and scope follow version 1 (DOI 10.5281/zenodo.25748034, published December 29,
+    2026 at 10:25 UTC). This minimal comparison copy covers Theorem 1.6
+    and the finite-lattice energy stability steps of Propositions 2.1 (Eq. (2.6)) and 2.2.
+    The infinite-lattice forms of Propositions 2.1 and 2.2, the continuum STM results (Theorem 1.1,
+    Corollary 1.2, Theorems 1.3-1.5, Remark 4.4, Lemma 3.1, Proposition 3.2, Theorem 3.3, and
+    Lemma 4.1), and Remark 4.3 are outside this minimal comparison copy.
+- title: "Two theorems on the Hubbard model"
+  authors: [Elliott H. Lieb]
+  id: 10.1103/PhysRevLett.62.1201
+  type: paper
+  location: https://doi.org/10.1103/PhysRevLett.62.1201
+  relationship: background
+  note: >-
+    Historical background on spin-reflection positivity for attractive Hubbard models; context
+    only, not assumed in Lean.
+- title: "Stability and thermodynamic limit of N+M fermion systems with point interactions"
+  authors: [Yukimi Goto]
+  id: arXiv:2612.22150v2
+  type: paper
+  location: https://arxiv.org/abs/2612.22150v2
+  relationship: background
+  note: >-
+    Background context on the continuum zero-range Fermi gas model; context only, not assumed in
+    this minimal unconditional copy.
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: "Finite-lattice stability and variational optimality for the zero-range attractive Fermi gas"
+  abstract: >-
+    Formalizes three completely unconditional declarations from version 1 of Strongly Polarized
+    Unitary Fermi Gases Keep Their Full Fermi Pressure, and the Bertsch Parameter Exceeds 1/5:
+    Theorem 1.6 (for N >= 1 and nonempty bounded open Lambda in R^3, attainment, global
+    variational optimality, and a.e. uniqueness of the cutoff splitting for BLYFunctional3 over all
+    Borel-measurable admissible pairs and positive shifts lambda_up, lambda_down > 0 obeying
+    (1/2)(J_3[h_up, lambda_up] + J_3[h_down, lambda_down]) >= 0), and the finite-lattice energy
+    stability steps of Propositions 2.1 (Eq. (2.6)) and 2.2 (with real symmetric positive
+    semidefinite hopping, positive shifts, resolvents (T_sigma + mu_sigma I) G_sigma = I, diagonal
+    resolvent bounds g_sigma > 0, and sufficient geometric-mean coupling condition
+    0 <= U <= 2 / sqrt(g_up g_down)). All three declarations depend only on Lean's three standard
+    logical axioms with zero external structures.
+status:
+  scope: >-
+    Compares three completely unconditional declarations: Theorem 1.6 and the finite-lattice energy
+    stability steps of Propositions 2.1 (Eq. (2.6)) and 2.2, each proved from Lean's standard
+    logical axioms alone with zero external structures. Lemma 4.2, Proposition 5.1, and Lemma 5.2
+    are proved in the library and are not compared as standalone targets (the proof of Theorem 1.6
+    uses Proposition 5.1, Lemma 5.2, and parts (i) and (iii) of Lemma 4.2, but not part (ii)).
+    Explicitly outside this minimal comparison copy: the infinite-lattice a Z^d
+    large-torus and general-h passages of Propositions 2.1 and 2.2, the continuum
+    Skornyakov-Ter-Martirosyan quadratic-form results (Theorem 1.1, Corollary 1.2,
+    Theorems 1.3-1.5, Remark 4.4, Lemma 3.1, Proposition 3.2, Theorem 3.3, and Lemma 4.1), and
+    the ten-decimal evaluations in Remark 4.3.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Gemini, ChatGPT]
+    tool_setup: "Gemini and ChatGPT wrote the Lean files."
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: BertschFermiGas.Paper
+  statements:
+  - source: "Theorem 1.6 (For N >= 1, nonempty bounded open Lambda in R^3, Borel-measurable admissible pairs and positive shifts lambda_up, lambda_down > 0 obeying (1/2)(J_3[h_up, lambda_up] + J_3[h_down, lambda_down]) >= 0, attainment, global optimality, and a.e. uniqueness of the cutoff splitting for BLYFunctional3)."
+    lean: BertschFermiGas.Paper.theorem_1_6
+    module: RegistryChallenge
+    status: proved
+  - source: "Finite-lattice step of Proposition 2.1 (Eq. (2.6): finite-lattice (N+1)+(N+1) energy stability for real symmetric PSD T, mu > 0, resolvent (T + mu I) G = I, and U >= 0 with U G(x, x) <= 2; infinite-lattice a Z^d passage outside this copy)."
+    lean: BertschFermiGas.Paper.proposition_2_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Finite-lattice step of Proposition 2.2 (finite-lattice (N+1)+(M+1) SVD decoupling energy stability for real symmetric PSD T_up, T_down, shifts mu_up, mu_down > 0, resolvents (T_sigma + mu_sigma I) G_sigma = I, diagonal bounds g_up, g_down > 0, and sufficient coupling 0 <= U <= 2 / sqrt(g_up g_down); infinite-lattice a Z^d passage outside this copy)."
+    lean: BertschFermiGas.Paper.proposition_2_2
+    module: RegistryChallenge
+    status: proved
